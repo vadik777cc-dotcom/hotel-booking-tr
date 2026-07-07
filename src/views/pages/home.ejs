@@ -10,38 +10,54 @@
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/main.css">
 </head>
-<body>
+<body class="page-home">
   <%- include('../partials/header') %>
-  <main>
+  <main class="main-home">
     <section class="hero">
       <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1920&q=80')"></div>
-      <div class="hero-content container animate-in">
-        <p class="hero-label"><%= t('home.intro.label') %></p>
-        <h1 class="hero-title"><%= t('home.hero.title') %></h1>
-        <p class="hero-subtitle"><%= t('home.hero.subtitle') %></p>
-        <a href="<%= urlFor('rooms') %>" class="btn btn-primary"><%= t('home.hero.cta') %></a>
+      <div class="hero-grain" aria-hidden="true"></div>
+      <div class="hero-content container">
+        <p class="hero-label reveal" data-delay="0"><%= t('home.intro.label') %></p>
+        <h1 class="hero-title reveal" data-delay="1"><%= t('home.hero.title') %></h1>
+        <p class="hero-subtitle reveal" data-delay="2"><%= t('home.hero.subtitle') %></p>
+        <div class="hero-actions reveal" data-delay="3">
+          <a href="<%= urlFor('rooms') %>" class="btn btn-primary btn-glow"><%= t('home.hero.cta') %></a>
+        </div>
+        <ul class="hero-stats reveal" data-delay="4" aria-label="Highlights">
+          <li><%= t('home.stats.rooms') %></li>
+          <li><%= t('home.stats.view') %></li>
+          <li><%= t('home.stats.since') %></li>
+        </ul>
+      </div>
+      <a href="#intro" class="hero-scroll reveal" data-delay="5" aria-label="<%= t('home.scroll') %>">
+        <span><%= t('home.scroll') %></span>
+        <svg class="icon-arrow" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10l6 6 6-6" stroke="currentColor" stroke-width="1.5"/></svg>
+      </a>
+    </section>
+
+    <section class="section intro" id="intro">
+      <div class="container intro-grid reveal-group">
+        <p class="intro-label reveal"><%= t('home.intro.label') %></p>
+        <p class="intro-text reveal" data-delay="1"><%= t('home.intro.text') %></p>
       </div>
     </section>
-    <section class="section intro">
-      <div class="container intro-grid">
-        <p class="intro-label"><%= t('home.intro.label') %></p>
-        <p class="intro-text"><%= t('home.intro.text') %></p>
-      </div>
-    </section>
+
     <section class="section rooms-preview">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <h2><%= t('home.rooms.title') %></h2>
-          <a href="<%= urlFor('rooms') %>" class="link-arrow"><%= t('home.rooms.viewAll') %></a>
+          <a href="<%= urlFor('rooms') %>" class="link-arrow"><%= t('home.rooms.viewAll') %><span class="link-arrow-icon" aria-hidden="true">→</span></a>
         </div>
         <div class="room-grid">
           <% rooms.forEach(function(room, i) { %>
-            <article class="room-card<%= i === 0 ? ' room-card--featured' : '' %>">
+            <article class="room-card reveal<%= i === 0 ? ' room-card--featured' : '' %>" data-delay="<%= i + 1 %>">
               <a href="<%= urlFor('room', { slug: room.slug }) %>" class="room-card-link">
-                <div class="room-card-image" style="background-image: url('<%= room.images[0] %>')"></div>
-                <div class="room-card-body">
-                  <h3><%= roomName(room) %></h3>
-                  <p class="room-card-price">₺<%= room.price_per_night.toLocaleString('tr-TR') %> <span><%= t('rooms.from') %></span></p>
+                <div class="room-card-image-wrap">
+                  <div class="room-card-image" style="background-image: url('<%= room.images[0] %>')"></div>
+                  <div class="room-card-overlay">
+                    <h3><%= roomName(room) %></h3>
+                    <p class="room-card-price">₺<%= room.price_per_night.toLocaleString('tr-TR') %> <span><%= t('rooms.from') %></span></p>
+                  </div>
                 </div>
               </a>
             </article>
@@ -49,11 +65,12 @@
         </div>
       </div>
     </section>
+
     <section class="section cta-band">
-      <div class="container cta-inner">
+      <div class="container cta-inner reveal">
         <h2><%= t('home.cta.title') %></h2>
         <p><%= t('home.cta.text') %></p>
-        <a href="<%= urlFor('rooms') %>" class="btn btn-primary"><%= t('nav.book') %></a>
+        <a href="<%= urlFor('rooms') %>" class="btn btn-primary btn-glow"><%= t('nav.book') %></a>
       </div>
     </section>
   </main>
