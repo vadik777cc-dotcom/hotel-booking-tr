@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-body">
+  <header class="admin-header">
+    <a href="/admin/bookings" class="admin-back">← Rezervasyonlar</a>
+    <form method="post" action="/admin/logout"><button type="submit" class="admin-link-btn">Çıkış</button></form>
+  </header>
+  <main class="admin-main">
+    <div class="admin-detail" data-booking-id="<%= booking.id %>">
+      <div class="admin-detail-head">
+        <h1>Rezervasyon #<%= booking.id %></h1>
+        <span class="badge badge-<%= booking.status %>"><%= booking.status %></span>
+      </div>
+      <dl class="detail-grid">
+        <dt>Misafir</dt><dd><%= booking.guest_name %></dd>
+        <dt>E-posta</dt><dd><%= booking.guest_email || '—' %></dd>
+        <dt>Telefon</dt><dd><%= booking.guest_phone || '—' %></dd>
+        <dt>Oda</dt><dd><%= roomNameTr %></dd>
+        <dt>Giriş</dt><dd><%= booking.check_in %></dd>
+        <dt>Çıkış</dt><dd><%= booking.check_out %></dd>
+        <dt>Misafir sayısı</dt><dd><%= booking.guests %></dd>
+        <dt>Locale</dt><dd><%= booking.locale %></dd>
+        <dt>Oluşturulma</dt><dd><%= booking.created_at %></dd>
+        <% if (booking.email_sent_at) { %><dt>E-posta gönderildi</dt><dd><%= booking.email_sent_at %></dd><% } %>
+        <% if (booking.email_error) { %><dt>E-posta hatası</dt><dd class="error"><%= booking.email_error %></dd><% } %>
+      </dl>
+      <% if (booking.status === 'pending') { %>
+        <div class="admin-actions">
+          <button type="button" class="admin-btn admin-btn--confirm" id="btn-confirm">Onayla</button>
+          <button type="button" class="admin-btn admin-btn--reject" id="btn-reject">Reddet</button>
+        </div>
+        <p id="action-msg" class="action-msg" hidden></p>
+      <% } %>
+    </div>
+  </main>
+  <script src="/js/admin.js" defer></script>
+</body>
+</html>

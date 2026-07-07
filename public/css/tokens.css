@@ -1,0 +1,27 @@
+:root {
+  --color-surface: #FAF7F2;
+  --color-surface-alt: #F0EBE3;
+  --color-accent: #C4704B;
+  --color-accent-hover: #A85A38;
+  --color-sea: #1B4D5C;
+  --color-text: #2C2825;
+  --color-text-muted: #6B6560;
+  --color-border: #E5DFD6;
+  --color-success: #3D6B4F;
+  --color-error: #B54A4A;
+  --color-white: #FFFFFF;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Source Sans 3', system-ui, sans-serif;
+  --font-admin: 'Inter', system-ui, sans-serif;
+  --space-section: 5rem;
+  --space-gutter: 1.5rem;
+  --max-width: 1200px;
+  --motion-duration: 280ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+}
+
+@media (max-width: 768px) {
+  :root { --space-section: 3rem; }
+}

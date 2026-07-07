@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-body">
+  <header class="admin-header">
+    <span class="admin-logo">Deniz Konağı Admin</span>
+    <form method="post" action="/admin/logout"><button type="submit" class="admin-link-btn">Çıkış</button></form>
+  </header>
+  <main class="admin-main">
+    <div class="admin-toolbar">
+      <h1>Rezervasyonlar</h1>
+      <div class="admin-filters">
+        <a href="/admin/bookings" class="<%= !filter ? 'active' : '' %>">Tümü</a>
+        <a href="/admin/bookings?status=pending" class="<%= filter === 'pending' ? 'active' : '' %>">Bekleyen</a>
+        <a href="/admin/bookings?status=confirmed" class="<%= filter === 'confirmed' ? 'active' : '' %>">Onaylı</a>
+        <a href="/admin/bookings?status=rejected" class="<%= filter === 'rejected' ? 'active' : '' %>">Reddedilen</a>
+      </div>
+    </div>
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Misafir</th>
+          <th>Oda</th>
+          <th>Tarihler</th>
+          <th>Durum</th>
+          <th>Oluşturulma</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (!bookings.length) { %>
+          <tr><td colspan="6" class="empty">Kayıt yok</td></tr>
+        <% } %>
+        <% bookings.forEach(function(b) { %>
+          <tr class="row-<%= b.status %>" onclick="location.href='/admin/bookings/<%= b.id %>'">
+            <td><%= b.id %></td>
+            <td><%= b.guest_name %><br><small><%= b.guest_email || '—' %></small></td>
+            <td><%= roomNameTr(b) %></td>
+            <td><%= b.check_in %> → <%= b.check_out %></td>
+            <td><span class="badge badge-<%= b.status %>"><%= b.status %></span></td>
+            <td><%= b.created_at %></td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

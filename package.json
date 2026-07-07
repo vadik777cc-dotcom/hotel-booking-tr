@@ -1,0 +1,39 @@
+{
+  "name": "hotel-booking-tr",
+  "version": "1.0.0",
+  "description": "Deniz Konağı — boutique hotel booking platform with admin panel",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node src/db/seed.js",
+    "check": "node scripts/check.js",
+    "test:e2e": "playwright test",
+    "test:visual-assets": "node scripts/test-visual-assets.js",
+    "agent:eval": "node scripts/agent/eval.js",
+    "agent:eval:visual": "node scripts/agent/eval-visual.js",
+    "agent:orchestrate": "node scripts/agent/orchestrator.js",
+    "agent:routine:visual": "node scripts/agent/routines/visual.js",
+    "agent:routine:fix-tests": "node scripts/agent/routines/fix-tests.js",
+    "agent:routine:parallel-qa": "node scripts/agent/orchestrator.js parallel-qa",
+    "qa:visual:max": "node scripts/qa/visual-max.js",
+    "qa:security:max": "node scripts/qa/security-max.js",
+    "agent:night": "npm run check && npm run test:e2e && npm run qa:security:max"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.5.0",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-session": "^1.18.1",
+    "helmet": "^8.1.0",
+    "nodemailer": "^7.0.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0"
+  }
+}

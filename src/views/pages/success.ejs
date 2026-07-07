@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="<%= locale %>" dir="<%= dir %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Source+Sans+3:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  <%- include('../partials/header') %>
+  <main>
+    <section class="section success-page">
+      <div class="container success-inner animate-in">
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <h1><%= t('success.title') %></h1>
+        <p><%= t('success.text') %></p>
+        <% if (bookingId) { %>
+          <p class="success-ref"><%= t('success.ref') %>: <strong>#<%= bookingId %></strong></p>
+        <% } %>
+        <div id="email-step" class="email-step" data-booking-id="<%= bookingId || '' %>">
+          <h2><%= t('success.email.title') %></h2>
+          <p><%= t('success.email.text') %></p>
+          <form id="email-form" class="email-form">
+            <input type="email" name="email" placeholder="<%= t('success.email.placeholder') %>" required>
+            <button type="submit" class="btn btn-primary"><%= t('success.email.submit') %></button>
+          </form>
+          <p id="email-done" class="email-done" hidden><%= t('success.email.done') %></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <%- include('../partials/footer') %>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/success.js" defer></script>
+</body>
+</html>

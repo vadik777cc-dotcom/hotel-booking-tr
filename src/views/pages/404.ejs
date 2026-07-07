@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="<%= locale || 'tr' %>" dir="<%= dir || 'ltr' %>">
+<head>
+  <meta charset="UTF-8">
+  <title>404</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  <main class="section">
+    <div class="container narrow" style="text-align:center;padding:4rem 0">
+      <h1><%= typeof t === 'function' ? t('404.title') : '404' %></h1>
+      <a href="<%= typeof urlFor === 'function' ? urlFor('home') : '/tr' %>" class="btn btn-primary"><%= typeof t === 'function' ? t('404.back') : 'Home' %></a>
+    </div>
+  </main>
+</body>
+</html>

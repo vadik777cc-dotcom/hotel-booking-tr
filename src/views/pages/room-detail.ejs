@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="<%= locale %>" dir="<%= dir %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Source+Sans+3:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  <%- include('../partials/header') %>
+  <main>
+    <section class="section room-detail">
+      <div class="container room-detail-grid">
+        <div class="room-detail-gallery">
+          <div class="room-detail-image" style="background-image: url('<%= room.images[0] %>')"></div>
+        </div>
+        <div class="room-detail-info">
+          <h1><%= roomName %></h1>
+          <p class="room-detail-desc"><%= roomDesc %></p>
+          <p class="room-detail-price">₺<%= room.price_per_night.toLocaleString('tr-TR') %> <span><%= t('room.perNight') %></span></p>
+          <h2 class="amenities-title"><%= t('room.amenities') %></h2>
+          <ul class="amenity-list">
+            <% amenities.forEach(function(a) { %><li><%= a %></li><% }); %>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="section booking-section" id="book">
+      <div class="container booking-container">
+        <h2><%= t('room.book') %></h2>
+        <form id="booking-form" class="booking-form" novalidate>
+          <input type="hidden" name="room_id" value="<%= room.id %>">
+          <input type="hidden" name="locale" value="<%= locale %>">
+          <div class="form-row">
+            <label class="field">
+              <span><%= t('booking.name') %></span>
+              <input type="text" name="guest_name" required autocomplete="name">
+            </label>
+            <label class="field">
+              <span><%= t('booking.phone') %></span>
+              <input type="tel" name="guest_phone" autocomplete="tel">
+            </label>
+          </div>
+          <div class="form-row">
+            <label class="field">
+              <span><%= t('booking.checkIn') %></span>
+              <input type="date" name="check_in" required>
+            </label>
+            <label class="field">
+              <span><%= t('booking.checkOut') %></span>
+              <input type="date" name="check_out" required>
+            </label>
+            <label class="field field--narrow">
+              <span><%= t('booking.guests') %></span>
+              <select name="guests" required>
+                <% for (let g = 1; g <= room.max_guests; g++) { %>
+                  <option value="<%= g %>"><%= g %></option>
+                <% } %>
+              </select>
+            </label>
+          </div>
+          <label class="field">
+            <span><%= t('booking.email') %></span>
+            <input type="email" name="guest_email" autocomplete="email">
+          </label>
+          <p class="form-note"><%= t('booking.note') %></p>
+          <button type="submit" class="btn btn-primary"><%= t('booking.submit') %></button>
+          <p class="form-error" id="form-error" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <%- include('../partials/footer') %>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/booking-form.js" defer></script>
+  <script>window.SUCCESS_URL = '<%= urlFor("success") %>';</script>
+</body>
+</html>

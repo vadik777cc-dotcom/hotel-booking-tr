@@ -1,0 +1,10 @@
+node_modules/
+.env
+data/*.db
+data/*.db-*
+.firecrawl/
+.agent/
+scripts/.agent/
+playwright-report/
+test-results/
+.DS_Store

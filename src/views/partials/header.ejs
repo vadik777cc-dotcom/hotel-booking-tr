@@ -1,0 +1,17 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="<%= urlFor('home') %>" class="logo"><%= hotelName %></a>
+    <nav class="nav" aria-label="Main">
+      <a href="<%= urlFor('home') %>" class="nav-link"><%= t('nav.home') %></a>
+      <a href="<%= urlFor('rooms') %>" class="nav-link"><%= t('nav.rooms') %></a>
+      <a href="<%= urlFor('about') %>" class="nav-link"><%= t('nav.about') %></a>
+    </nav>
+    <div class="lang-switcher" role="navigation" aria-label="Language">
+      <% ['tr','en','ru','ar'].forEach(function(code) { %>
+        <a href="<%= switchLocaleUrl(code, typeof page !== 'undefined' ? page : 'home', typeof room !== 'undefined' ? { slug: room.slug } : {}) %>"
+           class="lang-link<%= locale === code ? ' is-active' : '' %>"
+           hreflang="<%= code %>"><%= code.toUpperCase() %></a>
+      <% }); %>
+    </div>
+  </div>
+</header>

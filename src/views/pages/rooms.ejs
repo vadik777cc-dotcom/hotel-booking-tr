@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="<%= locale %>" dir="<%= dir %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Source+Sans+3:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  <%- include('../partials/header') %>
+  <main>
+    <section class="section page-head">
+      <div class="container">
+        <h1><%= t('rooms.title') %></h1>
+        <p class="page-subtitle"><%= t('rooms.subtitle') %></p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container room-list">
+        <% rooms.forEach(function(room) { %>
+          <article class="room-row">
+            <div class="room-row-image" style="background-image: url('<%= room.images[0] %>')"></div>
+            <div class="room-row-body">
+              <h2><%= roomName(room) %></h2>
+              <p><%= roomDesc(room) %></p>
+              <ul class="amenity-tags">
+                <% amenities(room).slice(0, 3).forEach(function(a) { %><li><%= a %></li><% }); %>
+              </ul>
+              <div class="room-row-foot">
+                <span class="price">₺<%= room.price_per_night.toLocaleString('tr-TR') %> <small><%= t('rooms.from') %></small></span>
+                <span class="guests"><%= room.max_guests %> <%= t('rooms.guests') %></span>
+                <a href="<%= urlFor('room', { slug: room.slug }) %>" class="btn btn-secondary"><%= t('rooms.view') %></a>
+              </div>
+            </div>
+          </article>
+        <% }); %>
+      </div>
+    </section>
+  </main>
+  <%- include('../partials/footer') %>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

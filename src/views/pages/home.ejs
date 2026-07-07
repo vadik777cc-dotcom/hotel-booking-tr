@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="<%= locale %>" dir="<%= dir %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  <%- include('../partials/header') %>
+  <main>
+    <section class="hero">
+      <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1920&q=80')"></div>
+      <div class="hero-content container animate-in">
+        <p class="hero-label"><%= t('home.intro.label') %></p>
+        <h1 class="hero-title"><%= t('home.hero.title') %></h1>
+        <p class="hero-subtitle"><%= t('home.hero.subtitle') %></p>
+        <a href="<%= urlFor('rooms') %>" class="btn btn-primary"><%= t('home.hero.cta') %></a>
+      </div>
+    </section>
+    <section class="section intro">
+      <div class="container intro-grid">
+        <p class="intro-label"><%= t('home.intro.label') %></p>
+        <p class="intro-text"><%= t('home.intro.text') %></p>
+      </div>
+    </section>
+    <section class="section rooms-preview">
+      <div class="container">
+        <div class="section-head">
+          <h2><%= t('home.rooms.title') %></h2>
+          <a href="<%= urlFor('rooms') %>" class="link-arrow"><%= t('home.rooms.viewAll') %></a>
+        </div>
+        <div class="room-grid">
+          <% rooms.forEach(function(room, i) { %>
+            <article class="room-card<%= i === 0 ? ' room-card--featured' : '' %>">
+              <a href="<%= urlFor('room', { slug: room.slug }) %>" class="room-card-link">
+                <div class="room-card-image" style="background-image: url('<%= room.images[0] %>')"></div>
+                <div class="room-card-body">
+                  <h3><%= roomName(room) %></h3>
+                  <p class="room-card-price">₺<%= room.price_per_night.toLocaleString('tr-TR') %> <span><%= t('rooms.from') %></span></p>
+                </div>
+              </a>
+            </article>
+          <% }); %>
+        </div>
+      </div>
+    </section>
+    <section class="section cta-band">
+      <div class="container cta-inner">
+        <h2><%= t('home.cta.title') %></h2>
+        <p><%= t('home.cta.text') %></p>
+        <a href="<%= urlFor('rooms') %>" class="btn btn-primary"><%= t('nav.book') %></a>
+      </div>
+    </section>
+  </main>
+  <%- include('../partials/footer') %>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

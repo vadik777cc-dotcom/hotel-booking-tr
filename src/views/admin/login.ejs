@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-body">
+  <div class="admin-login">
+    <form method="post" action="/admin/login" class="admin-card">
+      <h1>Deniz Konağı</h1>
+      <p class="admin-sub">Admin Panel</p>
+      <% if (error) { %><p class="admin-error"><%= error %></p><% } %>
+      <label><span>Kullanıcı adı</span><input type="text" name="username" required autofocus></label>
+      <label><span>Şifre</span><input type="password" name="password" required></label>
+      <button type="submit" class="admin-btn">Giriş</button>
+    </form>
+  </div>
+</body>
+</html>
