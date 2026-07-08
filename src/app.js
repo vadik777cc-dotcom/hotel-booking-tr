@@ -12,8 +12,14 @@ import { seed } from './db/seed.js';
 import { urlFor } from './lib/i18n.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const isProd = process.env.NODE_ENV === 'production';
+const sessionSecret = process.env.SESSION_SECRET || (isProd ? null : 'dev-secret-change-me');
 
 export function createApp() {
+  if (isProd && !sessionSecret) {
+    throw new Error('SESSION_SECRET is required in production');
+  }
+
   seed();
 
   const app = express();
@@ -30,29 +36,33 @@ export function createApp() {
         fontSrc: ["'self'", 'https://fonts.gstatic.com'],
         imgSrc: ["'self'", 'data:', 'https://images.unsplash.com'],
         scriptSrc: ["'self'"],
+        connectSrc: ["'self'"],
+        frameAncestors: ["'none'"],
       },
     },
+    crossOriginResourcePolicy: { policy: 'same-site' },
   }));
 
   app.use(express.static(path.join(__dirname, '../public')));
-  app.use(express.urlencoded({ extended: true }));
-  app.use(express.json());
+  app.use(express.urlencoded({ extended: true, limit: '32kb' }));
+  app.use(express.json({ limit: '32kb' }));
   app.use(cookieParser());
 
   app.use(session({
-    secret: process.env.SESSION_SECRET || 'dev-secret-change-me',
+    name: 'rk.sid',
+    secret: sessionSecret,
     resave: false,
     saveUninitialized: false,
     cookie: {
       httpOnly: true,
       sameSite: 'lax',
-      secure: process.env.NODE_ENV === 'production',
+      secure: isProd,
       maxAge: 8 * 60 * 60 * 1000,
     },
   }));
 
   app.use((req, res, next) => {
-    res.locals.hotelName = process.env.HOTEL_NAME || 'Deniz Konağı';
+    res.locals.hotelName = process.env.HOTEL_NAME || 'Rumeli Konak';
     res.locals.switchLocaleUrl = (targetLocale, page, params = {}) =>
       urlFor(targetLocale, page, params);
     res.locals.currentYear = new Date().getFullYear();

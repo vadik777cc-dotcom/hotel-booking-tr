@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-07-08T13:45:00+03:00",
+  "title": "Design System: Rumeli Konak",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "Pure Quay",
+        "canonical": "oklch(1 0 0)",
+        "tonalRamp": [
+          "oklch(0.15 0.02 250)",
+          "oklch(0.25 0.03 250)",
+          "oklch(0.35 0.035 250)",
+          "oklch(0.45 0.04 250)",
+          "oklch(0.55 0.04 250)",
+          "oklch(0.70 0.03 250)",
+          "oklch(0.85 0.015 250)",
+          "oklch(1 0 0)"
+        ]
+      },
+      "strait": {
+        "role": "primary",
+        "displayName": "Bosphorus Strait",
+        "canonical": "oklch(0.42 0.12 250)",
+        "tonalRamp": [
+          "oklch(0.18 0.08 250)",
+          "oklch(0.25 0.10 250)",
+          "oklch(0.32 0.11 250)",
+          "oklch(0.38 0.12 250)",
+          "oklch(0.42 0.12 250)",
+          "oklch(0.55 0.10 250)",
+          "oklch(0.72 0.06 250)",
+          "oklch(0.88 0.015 240)"
+        ]
+      },
+      "copper": {
+        "role": "secondary",
+        "displayName": "Ferry Deck Copper",
+        "canonical": "oklch(0.52 0.14 45)",
+        "tonalRamp": [
+          "oklch(0.25 0.08 45)",
+          "oklch(0.32 0.10 45)",
+          "oklch(0.38 0.12 45)",
+          "oklch(0.44 0.13 45)",
+          "oklch(0.52 0.14 45)",
+          "oklch(0.62 0.12 45)",
+          "oklch(0.75 0.08 45)",
+          "oklch(0.90 0.04 45)"
+        ]
+      },
+      "patina": {
+        "role": "tertiary",
+        "displayName": "Oxidized Patina",
+        "canonical": "oklch(0.45 0.086 170)",
+        "tonalRamp": [
+          "oklch(0.20 0.05 170)",
+          "oklch(0.28 0.07 170)",
+          "oklch(0.35 0.08 170)",
+          "oklch(0.40 0.085 170)",
+          "oklch(0.45 0.086 170)",
+          "oklch(0.55 0.07 170)",
+          "oklch(0.70 0.05 170)",
+          "oklch(0.88 0.02 170)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero and section headlines — Source Serif 4, balance wrap."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "UI, forms, prose — Figtree 17px, max 70ch."
+      }
+    },
+    "shadows": [
+      {
+        "name": "island-lift",
+        "value": "0 24px 64px oklch(0.22 0.04 250 / 0.12)",
+        "purpose": "Book island and modal elevation."
+      },
+      {
+        "name": "soft-hover",
+        "value": "0 8px 28px oklch(0.22 0.04 250 / 0.08)",
+        "purpose": "Image pills and solid header state."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-quart",
+        "value": "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+        "purpose": "Default UI transitions — hover, reveal, modal."
+      },
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Hero and book island entrance."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Copper CTA for book and submit actions.",
+      "html": "<button class=\"ds-btn-primary\">Talep gönder</button>",
+      "css": ".ds-btn-primary { background: var(--rk-copper, oklch(0.52 0.14 45)); color: var(--rk-on-fill, oklch(0.99 0 0)); padding: 0.75rem 1.5rem; font-family: 'Figtree', system-ui, sans-serif; font-size: 0.9375rem; font-weight: 600; border: none; border-radius: 0.5rem; cursor: pointer; transition: background 180ms cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 160ms cubic-bezier(0.25, 0.46, 0.45, 0.94); } .ds-btn-primary:hover { background: oklch(0.46 0.13 45); } .ds-btn-primary:active { transform: scale(0.97); } .ds-btn-primary:focus-visible { outline: 2px solid oklch(0.42 0.12 250); outline-offset: 2px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Strait outline for secondary actions.",
+      "html": "<button class=\"ds-btn-ghost\">Odaları gör</button>",
+      "css": ".ds-btn-ghost { background: transparent; color: oklch(0.42 0.12 250); padding: 0.75rem 1.5rem; font-family: 'Figtree', system-ui, sans-serif; font-size: 0.9375rem; font-weight: 600; border: 1px solid oklch(0.42 0.12 250); border-radius: 0.5rem; cursor: pointer; transition: background 180ms cubic-bezier(0.25, 0.46, 0.45, 0.94); } .ds-btn-ghost:hover { background: oklch(0.97 0.006 250); } .ds-btn-ghost:focus-visible { outline: 2px solid oklch(0.42 0.12 250); outline-offset: 2px; }"
+    },
+    {
+      "name": "Book Island",
+      "kind": "custom",
+      "refersTo": "book-island",
+      "description": "Hero floating pill with search fields.",
+      "html": "<div class=\"ds-book-island\"><label class=\"ds-field\"><span>Oda</span><select><option>Boğaz Süit</option></select></label><label class=\"ds-field\"><span>Giriş</span><input type=\"date\"></label><button class=\"ds-btn-primary\">Rezervasyon</button></div>",
+      "css": ".ds-book-island { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: end; padding: 1rem 1.25rem; background: oklch(0.97 0.006 250); border-radius: 999px; box-shadow: 0 24px 64px oklch(0.22 0.04 250 / 0.12); font-family: 'Figtree', system-ui, sans-serif; } .ds-field { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.75rem; color: oklch(0.48 0.025 250); } .ds-field select, .ds-field input { font-size: 0.875rem; padding: 0.5rem 0.75rem; border: 1px solid oklch(0.88 0.015 240); border-radius: 0.5rem; color: oklch(0.22 0.04 250); background: oklch(1 0 0); }"
+    },
+    {
+      "name": "Site Navigation",
+      "kind": "nav",
+      "description": "Sticky editorial header with book CTA.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-logo\" href=\"/\">Rumeli Konak</a><nav class=\"ds-links\"><a href=\"#odalar\">Odalar</a><a href=\"#deneyim\">Deneyim</a></nav><button class=\"ds-btn-primary ds-btn-sm\">Rezervasyon</button></header>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1rem 2rem; background: oklch(1 0 0 / 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid oklch(0.88 0.012 250 / 0.35); font-family: 'Figtree', system-ui, sans-serif; } .ds-logo { font-family: 'Source Serif 4', Georgia, serif; font-size: 1.25rem; font-weight: 600; color: oklch(0.42 0.12 250); text-decoration: none; letter-spacing: -0.03em; } .ds-links { display: flex; gap: 1.25rem; } .ds-links a { font-size: 0.875rem; font-weight: 500; color: oklch(0.48 0.025 250); text-decoration: none; } .ds-links a:hover { color: oklch(0.22 0.04 250); } .ds-btn-sm { padding: 0.5rem 1rem; font-size: 0.8125rem; }"
+    },
+    {
+      "name": "Room Panel",
+      "kind": "card",
+      "description": "Asymmetric room listing — image-led, no nested card.",
+      "html": "<article class=\"ds-room-panel\"><div class=\"ds-room-img\"></div><div class=\"ds-room-copy\"><h3>Boğaz Süit</h3><p>Boğaz manzaralı cumbalı oda.</p></div></article>",
+      "css": ".ds-room-panel { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.5rem; align-items: end; margin-bottom: 3rem; } .ds-room-img { aspect-ratio: 4/3; background: oklch(0.88 0.015 240); border-radius: 1rem; } .ds-room-copy h3 { font-family: 'Source Serif 4', Georgia, serif; font-size: 1.75rem; font-weight: 400; color: oklch(0.42 0.12 250); margin: 0 0 0.5rem; text-wrap: balance; } .ds-room-copy p { font-family: 'Figtree', system-ui, sans-serif; font-size: 1.0625rem; color: oklch(0.48 0.025 250); margin: 0; max-width: 42ch; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Rumeli Quay",
+    "overview": "Afternoon on the European Bosphorus shore — stone quay, linen shade, ferry at a murmur. The site is editorial light: pure white body, photography carries warmth, type and UI stay quiet until the copper CTA asks for a talep.",
+    "keyCharacteristics": [
+      "Full palette — white body, strait blue identity, copper conversion",
+      "Source Serif 4 + Figtree pairing",
+      "Book path ≤3 clicks",
+      "Motion 6/10 with reduced-motion fallbacks",
+      "Four locales with first-class AR RTL"
+    ],
+    "rules": [
+      {
+        "name": "The No-Cream Rule",
+        "body": "Warmth lives in photography and copper — never in a sand/beige body background.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Voice Rule",
+        "body": "Uppercase tracked kickers appear nowhere per-section — nav and one brand system only.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Room panels and editorial sections stay flat; depth signals interactivity.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use --rk-* tokens from public/css/tokens.css on all new surfaces.",
+      "Do keep body background pure white — warmth via imagery and copper.",
+      "Do animate transform and opacity only; provide reduced-motion fallbacks.",
+      "Do use native dialog for booking modal.",
+      "Do verify contrast ≥4.5:1 on all body and placeholder text."
+    ],
+    "donts": [
+      "Don't use navy-gold fintech luxury or ui-ux-pro-max Calistoga/Inter palette.",
+      "Don't use cream/sand/beige body backgrounds.",
+      "Don't add section eyebrows or numbered 01/02/03 markers on every block.",
+      "Don't use hero metrics, identical icon-card grids, or side-stripe borders.",
+      "Don't use gradient text, glassmorphism as default, or bounce/elastic motion.",
+      "Don't gate content visibility on reveal animations."
+    ]
+  }
+}

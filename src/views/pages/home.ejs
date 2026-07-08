@@ -1,80 +1,183 @@
 <!DOCTYPE html>
 <html lang="<%= locale %>" dir="<%= dir %>">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= title %></title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/tokens.css">
-  <link rel="stylesheet" href="/css/main.css">
+  <%- include('../partials/head-public') %>
+  <link rel="stylesheet" href="/css/rk-home.css?v=20">
+  <link rel="stylesheet" href="/css/rk-shared.css?v=20">
 </head>
-<body class="page-home">
-  <%- include('../partials/header') %>
-  <main class="main-home">
-    <section class="hero">
-      <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1920&q=80')"></div>
-      <div class="hero-grain" aria-hidden="true"></div>
-      <div class="hero-content container">
-        <p class="hero-label reveal" data-delay="0"><%= t('home.intro.label') %></p>
-        <h1 class="hero-title reveal" data-delay="1"><%= t('home.hero.title') %></h1>
-        <p class="hero-subtitle reveal" data-delay="2"><%= t('home.hero.subtitle') %></p>
-        <div class="hero-actions reveal" data-delay="3">
-          <a href="<%= urlFor('rooms') %>" class="btn btn-primary btn-glow"><%= t('home.hero.cta') %></a>
-        </div>
-        <ul class="hero-stats reveal" data-delay="4" aria-label="Highlights">
-          <li><%= t('home.stats.rooms') %></li>
-          <li><%= t('home.stats.view') %></li>
-          <li><%= t('home.stats.since') %></li>
-        </ul>
+<body class="page-home page-rk">
+  <% var heroSlides = [
+    { img: 'https://images.unsplash.com/photo-1710315131618-04d50581c1e2?auto=format&fit=crop&w=1200&q=85', alt: 'home.hero.slide1Alt' },
+    { img: 'https://images.unsplash.com/photo-1767263363233-2438eca7b3ae?auto=format&fit=crop&w=900&q=82', alt: 'home.hero.slide2Alt' },
+    { img: 'https://images.unsplash.com/photo-1558553866-6dbcb1d9233b?auto=format&fit=crop&w=900&q=82', alt: 'home.hero.slide3Alt' }
+  ]; %>
+
+  <header class="rk-nav" id="top">
+    <a href="<%= urlFor('home') %>" class="rk-mark" aria-label="<%= hotelName %>">RK</a>
+    <nav class="rk-nav-links" aria-label="Main">
+      <a href="#top"><%= t('nav.home') %></a>
+      <a href="#rk-exp"><%= t('nav.dining') %></a>
+      <a href="#rk-rooms"><%= t('nav.rooms') %></a>
+      <a href="#rk-quote"><%= t('nav.reviews') %></a>
+      <a href="#book-panel"><%= t('nav.book') %></a>
+    </nav>
+    <div class="rk-nav-end">
+      <div class="rk-lang" aria-label="Language">
+        <% ['tr','en','ru','ar'].forEach(function(code) { %>
+          <a href="<%= switchLocaleUrl(code, 'home', {}) %>"
+             class="<%= locale === code ? 'is-active' : '' %>"><%= code.toUpperCase() %></a>
+        <% }); %>
       </div>
-      <a href="#intro" class="hero-scroll reveal" data-delay="5" aria-label="<%= t('home.scroll') %>">
-        <span><%= t('home.scroll') %></span>
-        <svg class="icon-arrow" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10l6 6 6-6" stroke="currentColor" stroke-width="1.5"/></svg>
+      <button type="button" class="rk-menu-toggle" aria-expanded="false" aria-controls="rk-mobile-nav" aria-label="<%= t('nav.menu') %>">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <section class="rk-hero" aria-labelledby="hero-title">
+    <div class="rk-hero-copy">
+      <h1 id="hero-title" class="rk-hero-title"><%= t('home.hero.headline') %></h1>
+      <p class="rk-hero-lede"><%= t('home.hero.tagline') %></p>
+      <a href="#book-panel" class="rk-cta">
+        <%= t('home.hero.bookStay') %>
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
       </a>
-    </section>
+    </div>
 
-    <section class="section intro" id="intro">
-      <div class="container intro-grid reveal-group">
-        <p class="intro-label reveal"><%= t('home.intro.label') %></p>
-        <p class="intro-text reveal" data-delay="1"><%= t('home.intro.text') %></p>
+    <div class="rk-gallery" role="group" aria-label="<%= t('home.hero.galleryLabel') %>">
+      <% heroSlides.forEach(function(slide, i) { %>
+        <button type="button"
+                class="rk-pill<%= i === 0 ? ' is-active' : '' %>"
+                aria-pressed="<%= i === 0 ? 'true' : 'false' %>"
+                data-rk-index="<%= i %>"
+                aria-label="<%= t(slide.alt) %>">
+          <img src="<%= slide.img %>" alt="<%= t(slide.alt) %>" loading="<%= i === 0 ? 'eager' : 'lazy' %>" fetchpriority="<%= i === 0 ? 'high' : 'auto' %>">
+        </button>
+      <% }); %>
+    </div>
+  </section>
+
+  <div class="rk-book-wrap" id="book-panel">
+    <div class="rk-book-island">
+      <%- include('../partials/hero-search') %>
+    </div>
+  </div>
+
+  <main class="rk-main">
+    <section class="rk-section" id="rk-exp">
+      <div class="rk-section-head rk-reveal">
+        <h2><%= t('home.exp.title') %></h2>
+        <p class="rk-section-lede"><%= t('home.exp.lede') %></p>
+      </div>
+      <div class="rk-exp-grid">
+        <% var expTiles = [
+          { img: 'https://images.unsplash.com/photo-1524231757912-7b1de9a4a4c5?auto=format&fit=crop&w=900&q=82', cap: 'home.exp.strait' },
+          { img: 'https://images.unsplash.com/photo-1590674899484-d6640e5a2beb?auto=format&fit=crop&w=900&q=82', cap: 'home.exp.quay' },
+          { img: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=82', cap: 'home.exp.ferry' }
+        ]; %>
+        <% expTiles.forEach(function(item, i) { %>
+          <figure class="rk-exp-tile rk-reveal" data-delay="<%= i %>">
+            <img src="<%= item.img %>" alt="<%= t(item.cap) %>" loading="lazy">
+            <figcaption class="rk-exp-caption"><%= t(item.cap) %></figcaption>
+          </figure>
+        <% }); %>
       </div>
     </section>
 
-    <section class="section rooms-preview">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2><%= t('home.rooms.title') %></h2>
-          <a href="<%= urlFor('rooms') %>" class="link-arrow"><%= t('home.rooms.viewAll') %><span class="link-arrow-icon" aria-hidden="true">→</span></a>
-        </div>
-        <div class="room-grid">
-          <% rooms.forEach(function(room, i) { %>
-            <article class="room-card reveal<%= i === 0 ? ' room-card--featured' : '' %>" data-delay="<%= i + 1 %>">
-              <a href="<%= urlFor('room', { slug: room.slug }) %>" class="room-card-link">
-                <div class="room-card-image-wrap">
-                  <div class="room-card-image" style="background-image: url('<%= room.images[0] %>')"></div>
-                  <div class="room-card-overlay">
-                    <h3><%= roomName(room) %></h3>
-                    <p class="room-card-price">₺<%= room.price_per_night.toLocaleString('tr-TR') %> <span><%= t('rooms.from') %></span></p>
-                  </div>
-                </div>
-              </a>
-            </article>
-          <% }); %>
-        </div>
+    <section class="rk-section" id="rk-rooms">
+      <div class="rk-section-head rk-reveal">
+        <h2><%= t('home.rooms.title') %></h2>
+        <p class="rk-section-lede"><%= t('rooms.subtitle') %></p>
+      </div>
+
+      <% rooms.forEach(function(room, i) { %>
+        <article class="rk-suite<%= i % 2 === 1 ? ' rk-suite--flip' : '' %> rk-reveal" data-delay="<%= i %>">
+          <div class="rk-suite-visual">
+            <img src="<%= room.images[0] %>" alt="<%= roomName(room) %>" loading="lazy">
+          </div>
+          <div class="rk-suite-body">
+            <h3><%= roomName(room) %></h3>
+            <p><%= roomDesc(room) %></p>
+            <div class="rk-suite-meta">
+              <span class="rk-suite-price">₺<%= room.price_per_night.toLocaleString('tr-TR') %> <%= t('rooms.from') %></span>
+              <a href="<%= urlFor('room', { slug: room.slug }) %>#book" class="rk-cta rk-cta--sm"><%= t('room.book') %></a>
+            </div>
+          </div>
+        </article>
+      <% }); %>
+
+      <p class="rk-reveal">
+        <a href="<%= urlFor('rooms') %>" class="rk-text-link"><%= t('home.rooms.viewAll') %> →</a>
+      </p>
+    </section>
+
+    <section class="rk-section" id="rk-quote">
+      <div class="rk-section-head rk-reveal">
+        <h2><%= t('home.testimonials.title') %></h2>
+      </div>
+      <div class="rk-quotes-grid">
+        <% [
+          { text: 'home.testimonials.a', author: 'home.testimonials.aAuthor' },
+          { text: 'home.testimonials.b', author: 'home.testimonials.bAuthor' },
+          { text: 'home.testimonials.c', author: 'home.testimonials.cAuthor' }
+        ].forEach(function(item, i) { %>
+          <figure class="rk-quote-block rk-reveal" data-delay="<%= i %>">
+            <blockquote>
+              <p><%= t(item.text) %></p>
+            </blockquote>
+            <figcaption><%= t(item.author) %></figcaption>
+          </figure>
+        <% }); %>
       </div>
     </section>
 
-    <section class="section cta-band">
-      <div class="container cta-inner reveal">
-        <h2><%= t('home.cta.title') %></h2>
-        <p><%= t('home.cta.text') %></p>
-        <a href="<%= urlFor('rooms') %>" class="btn btn-primary btn-glow"><%= t('nav.book') %></a>
+    <section class="rk-section">
+      <div class="rk-cta-band rk-reveal">
+        <div class="rk-cta-band-bg" style="background-image: url('https://images.unsplash.com/photo-1598928506311-c55ded86a962?auto=format&fit=crop&w=1600&q=85')"></div>
+        <div class="rk-cta-band-inner">
+          <h2><%= t('home.cta.title') %></h2>
+          <p><%= t('home.cta.text') %></p>
+          <a href="#book-panel" class="rk-cta"><%= t('nav.book') %></a>
+        </div>
       </div>
     </section>
   </main>
+
+  <nav id="rk-mobile-nav" class="rk-mobile-nav" hidden>
+    <button type="button" class="rk-mobile-close" aria-label="<%= t('booking.modal.close') %>">&times;</button>
+    <a href="#top"><%= t('nav.home') %></a>
+    <a href="#rk-exp"><%= t('nav.dining') %></a>
+    <a href="#rk-rooms"><%= t('nav.rooms') %></a>
+    <a href="#rk-quote"><%= t('nav.reviews') %></a>
+    <a href="#book-panel" class="rk-cta"><%= t('nav.book') %></a>
+  </nav>
+
   <%- include('../partials/footer') %>
-  <script src="/js/main.js" defer></script>
+  <%- include('../partials/book-bar') %>
+  <%- include('../partials/book-modal') %>
+  <script>
+    window.DK_I18N = {
+      nights: '<%= t('booking.nights') %>',
+      total: '<%= t('booking.total') %>',
+      errFuture: '<%= t('booking.error.future') %>',
+      errCheckout: '<%= t('booking.error.checkout') %>',
+      errRequired: '<%= t('booking.error.required') %>',
+      errNetwork: '<%= t('booking.error.network') %>',
+      errRateLimit: '<%= t('booking.error.rateLimit') %>',
+      errServer: '<%= t('booking.error.server') %>',
+      submitting: '<%= t('booking.submitting') %>',
+    };
+    window.DK_RIAD_SLIDES = <%- JSON.stringify(heroSlides.map(s => ({ img: s.img, label: t(s.alt) }))) %>;
+    window.DK_ROOMS = <%- JSON.stringify(allRooms.map(r => ({ id: r.id, slug: r.slug, price: r.price_per_night, name: globalRoomName(r) }))) %>;
+    window.DK_URLS = {
+      room: (slug) => '<%= urlFor("room", { slug: "__SLUG__" }) %>'.replace('__SLUG__', slug),
+      success: '<%= urlFor("success") %>',
+    };
+    window.DK_LOCALE = '<%= locale %>';
+  </script>
+  <script src="/js/main.js?v=20" defer></script>
+  <script src="/js/dk-book.js?v=20" defer></script>
 </body>
 </html>

@@ -1,0 +1,4 @@
+<% const maxG = typeof maxGuests !== 'undefined' ? maxGuests : 2; %>
+<% for (let g = 1; g <= maxG; g++) { %>
+  <option value="<%= g %>"<%= g === 2 && maxG >= 2 ? ' selected' : (maxG === 1 && g === 1 ? ' selected' : '') %>><%= g %></option>
+<% } %>

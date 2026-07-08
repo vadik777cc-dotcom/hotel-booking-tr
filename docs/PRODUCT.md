@@ -1,58 +1,93 @@
-# Deniz Konağı — Product Brief
+# Rumeli Konak — PRODUCT
 
-## Overview
+**Register:** brand  
+**Status:** Canonical · Istanbul rebrand · 2026-07-08  
+**Design direction:** **C — Rumeli Kıyısı** (European shore · editorial light)  
+**Geographic anchor:** Bosphorus · Rumeli shore  
+**Stack:** Express, EJS, SQLite, SMTP admin — unchanged  
+**Locales:** TR (default), EN, RU, AR (RTL)
 
-**Deniz Konağı** is a production-ready boutique hotel booking platform for the Turkish Mediterranean coast. Guests browse rooms, submit booking requests, and receive confirmation only after admin approval. The admin panel manages the full request lifecycle.
-
-## Stack Decision
-
-| Layer | Choice | Rationale |
-|-------|--------|-----------|
-| Runtime | Node 20 | LTS, stable ecosystem |
-| Server | **Express 5 + EJS SSR** | Simple SSR/hybrid model; minimal client JS; fast to ship; no React hydration overhead for a content-heavy hotel site |
-| Database | SQLite (`node:sqlite`) | Zero-config MVP; built-in Node 22+ module |
-| Email | Nodemailer + SMTP | Standard, `.env`-driven |
-| E2E | Playwright | Full booking flow coverage |
-| i18n | URL-prefix + JSON locales | `/tr`, `/en`, `/ru`, `/ar` with TR fallback |
-
-**Why not Next.js?** This product is primarily SSR pages + a thin admin CRUD layer. Express + EJS keeps the stack transparent, avoids build complexity, and aligns with SQLite-in-process patterns. A future migration to Next.js is possible without changing the data model.
+---
 
 ## Users
 
-| Persona | Goals |
-|---------|-------|
-| **Guest** | Discover rooms, check availability feel, submit request, provide email, receive TR confirmation |
-| **Admin (otel yöneticisi)** | Review pending requests, confirm or reject, trigger guest emails |
+### Primary — Design-led international couple
+28–45, DACH / UK / US / EU; Design Hotels / Monocle reader. 2–4 nights, city + food. Needs character, silence, **direct best rate**, human confirmation. Anti: OTA anonymity, Instagram-rooftop factories.
 
-## Booking Flow
+### Secondary — Gulf & Russian luxury leisure
+Couple or small family; AR/RU primary. 4–7 nights. Needs clear room facts, WhatsApp, dignified RTL. Anti: vague policies, English-only fine print.
 
-```
-Browse → Select room & dates → Submit (status: pending)
-  → Email capture step (if missing)
-  → Admin reviews in /admin/bookings
-  → Confirm → Turkish confirmation email sent
-  → Reject → optional polite TR rejection email
-```
+### Tertiary — Turkish creative class & diaspora
+Istanbul weekender, anniversary. TR voice that respects intelligence. Anti: tourist-trap tone, performative Ottoman.
 
-## Scope (v1)
+**Job to be done:** Book a real boutique on the Bosphorus in ≤3 clicks — know the price, submit a talep, get confirmed by a person.
 
-- ✅ 4 locales (TR default, AR RTL)
-- ✅ 3 room types with i18n content
-- ✅ Admin auth + booking management
-- ✅ Email on confirm (mandatory TR body)
-- ❌ Payment gateway
-- ❌ Channel manager / PMS
-- ❌ Real-time availability engine
+---
 
-## Brand
+## Product Purpose
 
-**Name:** Deniz Konağı (Sea Mansion)  
-**Voice:** Warm, understated Mediterranean hospitality — confident but never corporate  
-**Tagline (TR):** *Ege'nin sakin köşesinde, denizle iç içe.*
+Direct booking site for an **8–20 room** Istanbul boutique on the **Rumeli Bosphorus shore**. v1: **booking request** → admin confirm/reject → email. No online payment.
 
-## Success Criteria
+**Success:** Best-in-class boutique hotel web experience in Turkey — design, motion, copy, booking UX, perf, security — verified by detect + e2e + security pass.
 
-1. Full TR booking → admin confirm → email delivered (Ethereal/Mailhog in dev)
-2. EN/RU/AR UI with correct RTL for AR
-3. Premium visual design — editorial, calm, not generic SaaS
-4. Playwright e2e green; security audit no critical issues
+---
+
+## Brand Personality
+
+**Name:** **Rumeli Konak** *(working — Rumeli = European shore; Konak = guesthouse, not palace)*
+
+| | |
+|---|---|
+| **3 words** | stone · linen · murmur |
+| **TR** | taş · keten · fısıltı |
+| **Voice** | Warm **siz**, short sentences, concrete place (quay, ferry, cumbalı light) |
+| **Emotion** | Calm arrival — shade on stone, water at a distance, host remembers your name |
+| **Promise** | *Doğrudan bizden — en iyi fiyat, gerçek insan onayı.* |
+
+### Anti-references
+Sultan · Pasha · Palace · navy-gold fintech luxury · cream/sand AI body · Ottoman costume · Aegean/Bodrum copy · OTA widget · hero metrics · section eyebrows · Liquid Glass / generic navy from ui-ux-pro-max (rejected)
+
+### Design principles
+1. **Photography is the design** — type and UI serve the strait, not the reverse  
+2. **Direct booking = relationship** — talep, not discount panic  
+3. **≤3 clicks to talep** — quick-book + sticky bar non-negotiable  
+4. **Four locales, one dignity** — AR RTL is first-class, not mirrored EN  
+5. **Prove it ships** — screenshot, detect, e2e, security before “done”
+
+---
+
+## Conversion goals
+
+| Step | Action |
+|------|--------|
+| 0 | Land `/tr` — hero + book path ≤2s LCP |
+| 1 | Intent — hero CTA / quick-book / room card |
+| 2 | Room detail — prefilled dates from quick-book |
+| 3 | Submit `#booking-form` → success |
+
+**Fast path:** home quick-book → submit → guest form → submit (**2 nav clicks**).  
+**Browse max:** home → odalar → room → submit (**3 clicks**).
+
+Secondary: live price estimate · sticky book bar after scroll · WhatsApp for RU/AR.
+
+---
+
+## Accessibility & Inclusion
+
+- WCAG **2.1 AA** target; body text ≥4.5:1, large text ≥3:1  
+- `prefers-reduced-motion: reduce` — crossfade, no parallax/marquee  
+- RTL: `[dir="rtl"]` mirrors nav, forms, book bar  
+- Focus visible on all interactive elements  
+- Date inputs and selects keyboard-accessible
+
+---
+
+## Agent workflow
+
+1. Read `docs/PRODUCT.md` + `docs/DESIGN.md`  
+2. `/impeccable craft` before UI code  
+3. Browser screenshot after each surface  
+4. `node .cursor/skills/impeccable/scripts/detect.mjs "http://localhost:3847/tr"`  
+5. `npm run test:e2e` + `npm run agent:night`
+
+**Research:** `docs/REFERENCES_ISTANBUL.md` · `docs/SHAPE_ISTANBUL.md` · `.firecrawl/*`

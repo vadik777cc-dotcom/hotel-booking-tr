@@ -1,45 +1,59 @@
 <!DOCTYPE html>
 <html lang="<%= locale %>" dir="<%= dir %>">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= title %></title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Source+Sans+3:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/tokens.css">
-  <link rel="stylesheet" href="/css/main.css">
+  <%- include('../partials/head-public') %>
+  <link rel="stylesheet" href="/css/rk-home.css?v=17">
+  <link rel="stylesheet" href="/css/rk-shared.css?v=17">
 </head>
-<body>
+<body class="page-rooms page-rk">
   <%- include('../partials/header') %>
-  <main>
-    <section class="section page-head">
-      <div class="container">
-        <h1><%= t('rooms.title') %></h1>
-        <p class="page-subtitle"><%= t('rooms.subtitle') %></p>
-      </div>
-    </section>
-    <section class="section">
-      <div class="container room-list">
-        <% rooms.forEach(function(room) { %>
-          <article class="room-row">
-            <div class="room-row-image" style="background-image: url('<%= room.images[0] %>')"></div>
-            <div class="room-row-body">
-              <h2><%= roomName(room) %></h2>
-              <p><%= roomDesc(room) %></p>
-              <ul class="amenity-tags">
-                <% amenities(room).slice(0, 3).forEach(function(a) { %><li><%= a %></li><% }); %>
-              </ul>
-              <div class="room-row-foot">
-                <span class="price">₺<%= room.price_per_night.toLocaleString('tr-TR') %> <small><%= t('rooms.from') %></small></span>
-                <span class="guests"><%= room.max_guests %> <%= t('rooms.guests') %></span>
-                <a href="<%= urlFor('room', { slug: room.slug }) %>" class="btn btn-secondary"><%= t('rooms.view') %></a>
-              </div>
-            </div>
-          </article>
-        <% }); %>
-      </div>
-    </section>
+  <main class="rk-rooms-main">
+    <header class="rk-page-hero">
+      <h1 class="rk-reveal"><%= t('rooms.title') %></h1>
+      <p class="rk-reveal" data-delay="1"><%= t('rooms.subtitle') %></p>
+    </header>
+    <% rooms.forEach(function(room, i) { %>
+      <article class="rk-suite<%= i % 2 === 1 ? ' rk-suite--flip' : '' %> rk-reveal" data-delay="<%= i %>">
+        <div class="rk-suite-visual">
+          <img src="<%= room.images[0] %>" alt="<%= roomName(room) %>" loading="lazy">
+        </div>
+        <div class="rk-suite-body">
+          <h3><%= roomName(room) %></h3>
+          <p><%= roomDesc(room) %></p>
+          <ul class="rk-amenity-tags">
+            <% amenities(room).slice(0, 4).forEach(function(a) { %><li><%= a %></li><% }); %>
+          </ul>
+          <div class="rk-suite-meta">
+            <span class="rk-suite-price">₺<%= room.price_per_night.toLocaleString('tr-TR') %> <%= t('rooms.from') %></span>
+            <a href="<%= urlFor('room', { slug: room.slug }) %>#book" class="rk-cta rk-cta--sm"><%= t('room.book') %></a>
+          </div>
+        </div>
+      </article>
+    <% }); %>
   </main>
   <%- include('../partials/footer') %>
-  <script src="/js/main.js" defer></script>
+  <%- include('../partials/book-bar') %>
+  <%- include('../partials/book-modal') %>
+  <script>
+    window.DK_I18N = {
+      nights: '<%= t('booking.nights') %>',
+      total: '<%= t('booking.total') %>',
+      errFuture: '<%= t('booking.error.future') %>',
+      errCheckout: '<%= t('booking.error.checkout') %>',
+      errRequired: '<%= t('booking.error.required') %>',
+      errNetwork: '<%= t('booking.error.network') %>',
+      errRateLimit: '<%= t('booking.error.rateLimit') %>',
+      errServer: '<%= t('booking.error.server') %>',
+      submitting: '<%= t('booking.submitting') %>',
+    };
+    window.DK_ROOMS = <%- JSON.stringify(allRooms.map(r => ({ id: r.id, slug: r.slug, price: r.price_per_night, name: globalRoomName(r) }))) %>;
+    window.DK_URLS = {
+      room: (slug) => '<%= urlFor("room", { slug: "__SLUG__" }) %>'.replace('__SLUG__', slug),
+      success: '<%= urlFor("success") %>',
+    };
+    window.DK_LOCALE = '<%= locale %>';
+  </script>
+  <script src="/js/main.js?v=17" defer></script>
+  <script src="/js/dk-book.js?v=17" defer></script>
 </body>
 </html>

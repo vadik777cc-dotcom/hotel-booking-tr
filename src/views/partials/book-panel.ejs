@@ -1,0 +1,30 @@
+<aside class="book-panel" id="book-panel" aria-label="<%= t('booking.quickBook') %>">
+  <h2 class="book-panel-title"><%= t('booking.quickBook') %></h2>
+  <form id="book-strip-form" class="book-panel-form">
+    <label class="dock-field">
+      <span class="dock-label"><%= t('booking.room') %></span>
+      <select name="room_slug" required>
+        <% allRooms.forEach(function(room) { %>
+          <option value="<%= room.slug %>"><%= globalRoomName(room) %></option>
+        <% }); %>
+      </select>
+    </label>
+    <label class="dock-field">
+      <span class="dock-label"><%= t('booking.checkIn') %></span>
+      <input type="date" name="check_in" required>
+    </label>
+    <label class="dock-field">
+      <span class="dock-label"><%= t('booking.checkOut') %></span>
+      <input type="date" name="check_out" required>
+    </label>
+    <label class="dock-field">
+      <span class="dock-label"><%= t('booking.guests') %></span>
+      <select name="guests">
+        <option value="1">1</option>
+        <option value="2" selected>2</option>
+      </select>
+    </label>
+    <button type="submit" class="btn btn-primary btn-block btn-dock"><%= t('booking.checkAvailability') %></button>
+  </form>
+  <p class="book-panel-estimate" id="strip-price-estimate" hidden></p>
+</aside>

@@ -1,26 +1,29 @@
-# UI Reference Notes — Boutique Hotels (Firecrawl fallback)
+# UI Reference Notes — Boutique Hotels (Firecrawl)
 
-> Firecrawl CLI requires authentication. Patterns extracted from public research.
+> Scraped via Firecrawl CLI — Jul 2026. Patterns applied to Deniz Konağı, not copied verbatim.
 
 ## Sources
 
-1. [Carpe Diem Boutique Hotel, Side](https://carpediemside.com/) — Mediterranean/bohemian materials, small inventory (6 rooms)
-2. [Alura Boutique Hotel, Alaçatı](https://alurahotel.com/) — Aegean blue/white, owner-curated taste
-3. [Melanippe Relaxing Hotel, Antalya](https://melanippehotel.com/) — calm adults-only, direct booking emphasis
-4. [KestelINN Alaçatı (SLH)](https://slh.com/hotels/kestelinn-alacati/) — stone courtyard, antique-filled rooms
+| Hotel | URL | Key takeaway |
+|-------|-----|--------------|
+| Carpe Diem, Side | https://carpediemside.com/ | 6 rooms, adults-only, Mediterranean/bohemian materials, direct booking CTA |
+| Alura, Alaçatı | https://alurahotel.com/ | Owner-curated taste, Aegean blue/white, quiet nook in trendy town |
+| Melanippe, Antalya | https://melanippehotel.com/ | Direct booking emphasis, calm adults-only, anti all-inclusive |
 
-## 5 UI Patterns Applied to Deniz Konağı
+Local cache: `.firecrawl/carpediemside.md`, `alurahotel.md`, `melanippe.md`
+
+## 5 Patterns → Deniz Konağı
 
 | # | Pattern | Application |
 |---|---------|-------------|
-| 1 | **Small-inventory pride** | "Yalnızca 8 özel oda" on homepage — intimacy over scale |
-| 2 | **Material-forward photography** | Hero + room images emphasize texture (stone, linen, sea) not generic lobby shots |
-| 3 | **Single-path booking** | One CTA per screen; form on room detail, not modal maze |
-| 4 | **Editorial typography** | Serif headlines + sans body; no all-caps nav |
-| 5 | **Locale-aware hospitality** | TR default copy feels local; not translated corporate English |
+| 1 | **Small inventory as feature** | "Yalnızca 8 özel oda" — intimacy, not scale |
+| 2 | **Split hero narrative** | Hotel + experience (rooms / sea / garden) — not generic slider |
+| 3 | **Direct booking CTA** | Primary action on room detail, not third-party widget |
+| 4 | **Material-forward imagery** | Stone, linen, sea — not stock lobby |
+| 5 | **Adults/calm positioning** | Premium = silence and space, not entertainment stack |
 
-## Not Copied
+## Anti-patterns observed (avoid)
 
-- Third-party booking widgets
-- Stock carousel heroes
-- All-inclusive resort layout patterns
+- External rezervasyon widgets as primary CTA
+- Multi-column "Elegant Getaway / Savor the Flavor" card soup on homepage
+- Generic "VIEW ROOMS" without editorial typography

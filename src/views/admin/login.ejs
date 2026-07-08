@@ -11,12 +11,12 @@
 <body class="admin-body">
   <div class="admin-login">
     <form method="post" action="/admin/login" class="admin-card">
-      <h1>Deniz Konağı</h1>
+      <h1><%= hotelName %></h1>
       <p class="admin-sub">Admin Panel</p>
-      <% if (error) { %><p class="admin-error"><%= error %></p><% } %>
-      <label><span>Kullanıcı adı</span><input type="text" name="username" required autofocus></label>
-      <label><span>Şifre</span><input type="password" name="password" required></label>
-      <button type="submit" class="admin-btn">Giriş</button>
+      <% if (error) { %><p class="admin-error" role="alert"><%= error %></p><% } %>
+      <label><span>Kullanıcı adı</span><input type="text" name="username" required autofocus maxlength="64" autocomplete="username"></label>
+      <label><span>Şifre</span><input type="password" name="password" required maxlength="128" autocomplete="current-password"></label>
+      <button type="submit" class="admin-btn" id="admin-login-btn">Giriş</button>
     </form>
   </div>
 </body>

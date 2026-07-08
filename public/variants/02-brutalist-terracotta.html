@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brutalist Terracotta — Deniz Konağı</title>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0}body{background:oklch(0.48 0.16 42);color:oklch(0.98 0.01 85);font-family:Archivo,sans-serif}
+    .top{display:flex;justify-content:space-between;padding:1.5rem 2rem;outline:4px solid oklch(0.2 0.04 50);outline-offset:-4px}
+    .mega{padding:clamp(2rem,8vw,6rem) 2rem;outline:4px solid oklch(0.2 0.04 50);outline-offset:-4px;margin-top:-4px}
+    .mega h1{font-family:'Archivo Black',sans-serif;font-size:clamp(3rem,14vw,11rem);line-height:.88;letter-spacing:-.04em;text-transform:uppercase}
+    .mega p{max-width:40ch;margin-top:2rem;font-size:1.15rem;line-height:1.6;font-weight:600}
+    .cta-row{padding:2rem;display:flex;gap:1rem;flex-wrap:wrap;outline:4px solid oklch(0.2 0.04 50);outline-offset:-4px;margin-top:-4px}
+    .cta-row a{padding:1rem 2.5rem;background:oklch(0.2 0.04 50);color:oklch(0.98 0.01 85);text-decoration:none;font-weight:600;text-transform:uppercase;letter-spacing:.06em;transition:transform .25s}
+    .cta-row a:hover{transform:scale(1.03)}
+    .rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:oklch(0.2 0.04 50);padding:4px;margin-top:-4px}
+    .room{padding:2rem;min-height:320px;display:flex;flex-direction:column;justify-content:space-between;background:oklch(0.48 0.16 42);transition:background .3s}
+    .room:hover{background:oklch(0.42 0.14 42)}
+    .room h2{font-family:'Archivo Black',sans-serif;font-size:clamp(1.5rem,3vw,2.25rem);text-transform:uppercase;line-height:1}
+    .room .price{font-size:2rem;font-weight:600;margin:1rem 0}
+    .room a{color:inherit;font-weight:600;text-transform:uppercase;font-size:.75rem;letter-spacing:.1em;text-decoration:none}
+    .footer{padding:3rem 2rem;background:oklch(0.2 0.04 50);text-align:center;margin-top:4px}
+    .footer h2{font-family:'Archivo Black',sans-serif;font-size:clamp(2rem,5vw,4rem);text-transform:uppercase;margin-bottom:1rem}
+    .top a{color:inherit;text-decoration:none;font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}
+    @media(max-width:900px){.rooms{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="top"><a href="index.html">← Varyantlar</a><span style="font-family:'Archivo Black'">DENİZ KONAĞI</span><a href="/tr">Site</a></header>
+  <section class="mega"><h1>Ege<br>Köşesi</h1><p>8 oda. Taş. Zeytin. Deniz. Brutal sıcaklık — renk taşır.</p></section>
+  <div class="cta-row"><a href="/tr/odalar">Odaları Keşfet</a><a href="/tr/odalar/deniz-suit">Rezervasyon</a></div>
+  <section class="rooms">
+    <article class="room"><div><h2>Deniz Süit</h2><p class="price">₺4.200</p></div><a href="/tr/odalar/deniz-suit">Detay →</a></article>
+    <article class="room"><div><h2>Bahçe</h2><p class="price">₺2.800</p></div><a href="/tr/odalar/bahce-oda">Detay →</a></article>
+    <article class="room"><div><h2>Teras</h2><p class="price">₺3.500</p></div><a href="/tr/odalar/teras-deluxe">Detay →</a></article>
+  </section>
+  <footer class="footer"><h2>Yerinizi ayırtın</h2><a href="/tr/odalar/deniz-suit" style="color:oklch(0.98 0.01 85);font-weight:600;text-decoration:none">Talep gönder →</a></footer>
+</body>
+</html>

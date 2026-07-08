@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organic Float — Deniz Konağı</title>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;1,400&family=Karla:wght@300;500&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0}body{min-height:100dvh;background:oklch(0.92 0.04 145);color:oklch(0.28 0.04 160);font-family:Karla,sans-serif;overflow-x:hidden}
+    .blob{position:fixed;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none;animation:float 18s ease-in-out infinite alternate}
+    .b1{width:50vmax;height:50vmax;background:oklch(0.75 0.12 200);top:-10%;left:-15%}
+    .b2{width:40vmax;height:40vmax;background:oklch(0.82 0.1 85);bottom:-5%;right:-10%;animation-delay:-6s}
+    .b3{width:30vmax;height:30vmax;background:oklch(0.7 0.08 320);top:40%;left:50%;animation-delay:-12s}
+    @keyframes float{0%{transform:translate(0,0) scale(1)}100%{transform:translate(5%,8%) scale(1.08)}}
+    .wrap{position:relative;z-index:2;padding:2rem;max-width:900px;margin:0 auto}
+    nav{display:flex;justify-content:space-between;margin-bottom:4rem;font-size:.85rem}
+    nav a{color:inherit;text-decoration:none;opacity:.7}nav a:hover{opacity:1}
+    h1{font-family:Alegreya,serif;font-size:clamp(2.5rem,6vw,4rem);font-weight:400;line-height:1.15;margin-bottom:1.5rem;text-wrap:balance}
+    .lead{font-size:1.15rem;line-height:1.8;max-width:42ch;margin-bottom:2.5rem;font-weight:300}
+    .pill{display:inline-block;padding:.85rem 2rem;background:oklch(0.35 0.08 160);color:oklch(0.98 0.01 145);text-decoration:none;border-radius:999px;font-weight:500;transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s}
+    .pill:hover{transform:translateY(-4px);box-shadow:0 20px 50px oklch(0.35 0.08 160/0.25)}
+    .rooms{margin-top:5rem;display:flex;flex-direction:column;gap:2rem}
+    .room{display:flex;gap:1.5rem;align-items:center;padding:1.5rem;background:oklch(0.98 0.02 145/0.6);backdrop-filter:blur(12px);border-radius:24px;transition:transform .5s}
+    .room:hover{transform:translateX(8px)}
+    .room img{width:120px;height:120px;object-fit:cover;border-radius:50%;flex-shrink:0}
+    .room h2{font-family:Alegreya,serif;font-size:1.5rem;font-weight:500;margin-bottom:.35rem}
+    .room p{font-size:.9rem;opacity:.8}
+    .room a{margin-left:auto;font-weight:600;color:oklch(0.4 0.1 160);text-decoration:none;white-space:nowrap}
+    @media(max-width:600px){.room{flex-wrap:wrap}.room a{margin-left:0}}
+    @media(prefers-reduced-motion:reduce){.blob{animation:none}.room:hover{transform:none}}
+  </style>
+</head>
+<body>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="wrap">
+    <nav><a href="index.html">← Varyantlar</a><span>Deniz Konağı</span></nav>
+    <h1>Ege'nin sakin köşesinde, denizle iç içe</h1>
+    <p class="lead">Bodrum yarımadasında 8 özel oda — yumuşak ışık, zeytin gölgesi, dalga sesi.</p>
+    <a class="pill" href="/tr/odalar">Odaları Keşfet</a>
+    <section class="rooms">
+      <article class="room"><img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=400&q=80" alt=""><div><h2>Deniz Süit</h2><p>₺4.200 gecelik · Panoramik teras</p></div><a href="/tr/odalar/deniz-suit">→</a></article>
+      <article class="room"><img src="https://images.unsplash.com/photo-1598928506311-c55ded86a962?w=400&q=80" alt=""><div><h2>Bahçe Odası</h2><p>₺2.800 gecelik · Zeytin bahçesi</p></div><a href="/tr/odalar/bahce-oda">→</a></article>
+      <article class="room"><img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=400&q=80" alt=""><div><h2>Teras Deluxe</h2><p>₺3.500 gecelik · Açık hava kahvaltı</p></div><a href="/tr/odalar/teras-deluxe">→</a></article>
+    </section>
+  </div>
+</body>
+</html>

@@ -8,16 +8,16 @@ function futureDate(daysFromNow) {
 
 test.describe('TR booking flow', () => {
   test('home → book → success → admin confirm', async ({ page }) => {
-    page.on('dialog', d => d.accept());
+    await page.addInitScript(() => { window.__E2E__ = true; });
 
-    await page.goto('/tr/odalar/deniz-suit');
+    await page.goto('/tr/odalar/bogaz-suit');
 
     await page.fill('input[name="guest_name"]', 'E2E Misafir');
     await page.fill('input[name="guest_email"]', 'e2e@test.com');
     await page.fill('input[name="guest_phone"]', '+905551234567');
     await page.fill('input[name="check_in"]', futureDate(14));
     await page.fill('input[name="check_out"]', futureDate(17));
-    await page.click('button[type="submit"]');
+    await page.click('#booking-form button[type="submit"]');
 
     await page.waitForURL(/basarili/);
     await expect(page.locator('h1')).toContainText(/Talebiniz/i);
@@ -28,23 +28,25 @@ test.describe('TR booking flow', () => {
     await page.click('button[type="submit"]');
     await expect(page).toHaveURL(/admin\/bookings/);
 
-    // Navigate to latest pending booking
-    const firstRow = page.locator('table tbody tr.row-pending').first();
-    await expect(firstRow).toBeVisible();
-    const bookingId = await firstRow.locator('td').first().textContent();
-    await page.goto(`/admin/bookings/${bookingId?.trim()}`);
+    await page.goto('/admin/bookings?status=pending', { waitUntil: 'domcontentloaded' });
+    const pendingRow = page.locator('table tbody tr.row-pending', { hasText: 'E2E Misafir' }).first();
+    await expect(pendingRow).toBeVisible();
+    await pendingRow.locator('a.admin-row-link').first().click();
+    await expect(page).toHaveURL(/admin\/bookings\/\d+/);
 
     await expect(page.locator('#btn-confirm')).toBeVisible();
-    await page.click('#btn-confirm');
+    await page.waitForFunction(() => document.body.dataset.adminReady === 'true');
 
-    await expect(page.locator('.action-msg.success, .badge-confirmed')).toBeVisible({ timeout: 10000 });
+    await page.click('#btn-confirm');
+    await expect(page.locator('.action-msg.success, .badge-confirmed')).toBeVisible({ timeout: 12000 });
   });
 });
 
 test.describe('EN smoke', () => {
   test('English homepage loads', async ({ page }) => {
     await page.goto('/en');
-    await expect(page.locator('h1.hero-title')).toContainText(/Aegean|tranquility/i);
+    await expect(page.locator('.rk-hero-title')).toBeVisible();
+    await expect(page.locator('.rk-hero-lede')).toContainText(/Bosphorus|Istanbul|Boğaz/i);
   });
 
   test('English rooms page', async ({ page }) => {

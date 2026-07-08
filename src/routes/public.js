@@ -6,11 +6,14 @@ const router = Router({ mergeParams: true });
 
 router.use((req, res, next) => {
   req.slugs = ROUTE_SLUGS[req.locale] || ROUTE_SLUGS.tr;
+  const rooms = getAllRooms();
+  res.locals.allRooms = rooms;
+  res.locals.globalRoomName = (room) => localizedField(room, req.locale, 'names');
   next();
 });
 
 router.get('/', (req, res) => {
-  const rooms = getAllRooms().slice(0, 3);
+  const rooms = getAllRooms();
   res.render('pages/home', {
     title: req.t('meta.home'),
     rooms,

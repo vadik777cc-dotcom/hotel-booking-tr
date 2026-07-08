@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Art Deco Riviera — Deniz Konağı</title>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Raleway:wght@300;500;600&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0}body{background:oklch(0.18 0.04 280);color:oklch(0.92 0.04 85);font-family:Raleway,sans-serif}
+    .sunburst{position:fixed;top:50%;left:50%;width:150vmax;height:150vmax;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,oklch(0.22 0.05 280) 0deg 8deg,oklch(0.2 0.04 280) 8deg 16deg);opacity:.4;pointer-events:none;animation:spin 120s linear infinite}
+    @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+    .frame{position:relative;z-index:2;max-width:960px;margin:0 auto;padding:2rem;border:2px solid oklch(0.75 0.1 85);outline:8px solid oklch(0.18 0.04 280);outline-offset:-12px;margin-top:2rem;margin-bottom:2rem}
+    nav{display:flex;justify-content:space-between;padding-bottom:2rem;border-bottom:1px solid oklch(0.75 0.1 85/0.4);font-size:.8rem;letter-spacing:.15em;text-transform:uppercase}
+    nav a{color:inherit;text-decoration:none}
+    .hero{text-align:center;padding:4rem 1rem;border-bottom:1px solid oklch(0.75 0.1 85/0.4)}
+    .hero h1{font-family:Marcellus,serif;font-size:clamp(2.5rem,6vw,4.5rem);letter-spacing:.08em;text-transform:uppercase;margin-bottom:1rem}
+    .hero p{max-width:36ch;margin:0 auto;line-height:1.8;font-weight:300}
+    .diamond{width:12px;height:12px;background:oklch(0.75 0.1 85);transform:rotate(45deg);margin:2rem auto}
+    .rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:0;text-align:center}
+    .room{padding:2rem 1rem;border-right:1px solid oklch(0.75 0.1 85/0.3)}
+    .room:last-child{border-right:none}
+    .room h2{font-family:Marcellus,serif;font-size:1.25rem;letter-spacing:.06em;margin:1rem 0 .5rem}
+    .room .price{color:oklch(0.75 0.1 85);font-weight:600}
+    .room a{display:inline-block;margin-top:1rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:oklch(0.75 0.1 85);text-decoration:none}
+    .cta{text-align:center;padding:3rem 1rem}
+    .cta a{display:inline-block;padding:1rem 3rem;border:2px solid oklch(0.75 0.1 85);color:oklch(0.75 0.1 85);text-decoration:none;letter-spacing:.15em;text-transform:uppercase;font-size:.75rem;transition:background .3s,color .3s}
+    .cta a:hover{background:oklch(0.75 0.1 85);color:oklch(0.18 0.04 280)}
+    @media(max-width:768px){.rooms{grid-template-columns:1fr}.room{border-right:none;border-bottom:1px solid oklch(0.75 0.1 85/0.3)}}
+    @media(prefers-reduced-motion:reduce){.sunburst{animation:none}}
+  </style>
+</head>
+<body>
+  <div class="sunburst"></div>
+  <div class="frame">
+    <nav><a href="index.html">← Varyantlar</a><span>Deniz Konağı</span><a href="/tr">Site</a></nav>
+    <section class="hero">
+      <h1>Deniz Konağı</h1>
+      <div class="diamond"></div>
+      <p>Ege kıyısında butik lüks — 8 oda, taş mimari, altın saat ışığı.</p>
+    </section>
+    <section class="rooms">
+      <article class="room"><img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=400&q=80" width="100%" height="140" style="object-fit:cover" alt=""><h2>Deniz Süit</h2><p class="price">₺4.200</p><a href="/tr/odalar/deniz-suit">Rezervasyon</a></article>
+      <article class="room"><img src="https://images.unsplash.com/photo-1598928506311-c55ded86a962?w=400&q=80" width="100%" height="140" style="object-fit:cover" alt=""><h2>Bahçe Odası</h2><p class="price">₺2.800</p><a href="/tr/odalar/bahce-oda">Rezervasyon</a></article>
+      <article class="room"><img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=400&q=80" width="100%" height="140" style="object-fit:cover" alt=""><h2>Teras Deluxe</h2><p class="price">₺3.500</p><a href="/tr/odalar/teras-deluxe">Rezervasyon</a></article>
+    </section>
+    <section class="cta"><a href="/tr/odalar/deniz-suit">Yerinizi ayırtın</a></section>
+  </div>
+</body>
+</html>
