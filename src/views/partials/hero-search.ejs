@@ -1,0 +1,27 @@
+<form id="book-strip-form" class="rk-book-form" autocomplete="off">
+  <% const maxGuests = Math.max.apply(null, allRooms.map(function(r) { return r.max_guests; })); %>
+  <label class="rk-field">
+    <span><%= t('booking.room') %></span>
+    <select name="room_slug" required>
+      <% allRooms.forEach(function(room) { %>
+        <option value="<%= room.slug %>"><%= globalRoomName(room) %></option>
+      <% }); %>
+    </select>
+  </label>
+  <label class="rk-field">
+    <span><%= t('booking.checkIn') %></span>
+    <input type="date" name="check_in" required lang="<%= locale %>">
+  </label>
+  <label class="rk-field">
+    <span><%= t('booking.checkOut') %></span>
+    <input type="date" name="check_out" required lang="<%= locale %>">
+  </label>
+  <label class="rk-field">
+    <span><%= t('booking.guests') %></span>
+    <select name="guests">
+      <%- include('guest-options', { maxGuests: maxGuests }) %>
+    </select>
+  </label>
+  <button type="submit" class="rk-book-submit" data-book-step1><%= t('home.hero.bookStay') %></button>
+</form>
+<p class="rk-book-estimate" id="strip-price-estimate" hidden aria-live="polite"></p>

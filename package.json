@@ -21,7 +21,9 @@
     "agent:routine:parallel-qa": "node scripts/agent/orchestrator.js parallel-qa",
     "qa:visual:max": "node scripts/qa/visual-max.js",
     "qa:security:max": "node scripts/qa/security-max.js",
-    "agent:night": "npm run check && npm run test:e2e && npm run qa:security:max"
+    "agent:night": "npm run check && npm run test:e2e && npm run qa:security:max",
+    "tools:link-skills": "bash scripts/link-cursor-skills.sh",
+    "tools:doctor": "node scripts/tools-doctor.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",
@@ -34,6 +36,7 @@
     "nodemailer": "^7.0.3"
   },
   "devDependencies": {
-    "@playwright/test": "^1.52.0"
+    "@playwright/test": "^1.52.0",
+    "puppeteer": "^24.10.0"
   }
 }

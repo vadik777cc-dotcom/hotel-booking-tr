@@ -1,0 +1,11 @@
+flowchart TB
+  subgraph MOBILE["Mobile · sticky bar + island"]
+    M1["Home<br/>hero + book island"]
+    M2["Sticky book bar<br/>post-scroll"]
+    M3["Room detail<br/>form above fold"]
+    M4["Success"]
+  end
+  M1 -->|"tap ①"| M3
+  M2 -->|"same path"| M3
+  M3 -->|"tap ②"| M4
+  M1 -.-> M2

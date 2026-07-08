@@ -1,0 +1,38 @@
+<aside class="quick-book" id="quick-book" aria-label="<%= t('booking.quickBook') %>" hidden>
+  <div class="quick-book-backdrop" data-close-book></div>
+  <div class="quick-book-sheet">
+    <header class="quick-book-head">
+      <h2><%= t('booking.quickBook') %></h2>
+      <button type="button" class="quick-book-close" data-close-book aria-label="Close">&times;</button>
+    </header>
+    <form id="quick-book-form" class="quick-book-form">
+      <label class="field">
+        <span><%= t('booking.room') %></span>
+        <select name="room_slug" required>
+          <% rooms.forEach(function(room) { %>
+            <option value="<%= room.slug %>"><%= roomName(room) %> — ₺<%= room.price_per_night.toLocaleString('tr-TR') %></option>
+          <% }); %>
+        </select>
+      </label>
+      <div class="form-row">
+        <label class="field">
+          <span><%= t('booking.checkIn') %></span>
+          <input type="date" name="check_in" required>
+        </label>
+        <label class="field">
+          <span><%= t('booking.checkOut') %></span>
+          <input type="date" name="check_out" required>
+        </label>
+      </div>
+      <label class="field">
+        <span><%= t('booking.guests') %></span>
+        <select name="guests">
+          <option value="1">1</option>
+          <option value="2" selected>2</option>
+        </select>
+      </label>
+      <p class="price-estimate" id="quick-price-estimate" hidden></p>
+      <button type="submit" class="btn btn-light btn-block"><%= t('booking.continue') %></button>
+    </form>
+  </div>
+</aside>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kinetic Typography — Deniz Konağı</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0}body{background:#f5f3ef;color:#1a1a1a;font-family:'DM Sans',sans-serif;overflow-x:hidden}
+    .split{display:grid;grid-template-columns:1fr 1fr;min-height:100dvh}
+    .type-side{padding:2rem;display:flex;flex-direction:column;justify-content:center;position:sticky;top:0;height:100dvh}
+    .type-side a{font-size:.8rem;color:#666;text-decoration:none;margin-bottom:2rem}
+    .word{display:block;font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,12vw,9rem);line-height:.9;letter-spacing:.02em;overflow:hidden}
+    .word span{display:inline-block;transform:translateY(110%);animation:up .8s cubic-bezier(.16,1,.3,1) forwards}
+    .word:nth-child(2) span{animation-delay:.1s}.word:nth-child(3) span{animation-delay:.2s}.word:nth-child(4) span{animation-delay:.3s}
+    @keyframes up{to{transform:translateY(0)}}
+    .img-side{background:url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1200&q=85') center/cover;min-height:50vh}
+    .scroll{padding:4rem 2rem;max-width:640px;margin:0 auto}
+    .scroll h2{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;letter-spacing:.05em;margin-bottom:1rem}
+    .scroll p{line-height:1.8;margin-bottom:2rem;color:#444}
+    .room{margin-bottom:3rem;padding-bottom:2rem;border-bottom:1px solid #ddd}
+    .room h3{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:.04em}
+    .room p{margin:.5rem 0 1rem;color:#666}
+    .room a{font-weight:600;color:#1a1a1a;text-decoration:none}
+    .cta{text-align:center;padding:4rem 2rem;background:#1a1a1a;color:#f5f3ef}
+    .cta a{color:#f5f3ef;font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.1em;text-decoration:none}
+    @media(max-width:768px){.split{grid-template-columns:1fr}.type-side{position:relative;height:auto;min-height:60vh}}
+    @media(prefers-reduced-motion:reduce){.word span{animation:none;transform:none}}
+  </style>
+</head>
+<body>
+  <div class="split">
+    <div class="type-side">
+      <a href="index.html">← Varyantlar</a>
+      <span class="word"><span>EGE</span></span>
+      <span class="word"><span>DENİZ</span></span>
+      <span class="word"><span>KONAĞI</span></span>
+      <span class="word"><span>8 ODA</span></span>
+    </div>
+    <div class="img-side"></div>
+  </div>
+  <section class="scroll">
+    <h2>Odalar</h2>
+    <p>Bodrum yarımadasının en sakin noktasında butik otelciliğin özü — tipografi kadar net, deniz kadar geniş.</p>
+    <article class="room"><h3>Deniz Süit</h3><p>Panoramik teras · ₺4.200 gecelik</p><a href="/tr/odalar/deniz-suit">Rezervasyon talebi →</a></article>
+    <article class="room"><h3>Bahçe Odası</h3><p>Zeytin bahçesi · ₺2.800 gecelik</p><a href="/tr/odalar/bahce-oda">Rezervasyon talebi →</a></article>
+    <article class="room"><h3>Teras Deluxe</h3><p>Gün ışığı · ₺3.500 gecelik</p><a href="/tr/odalar/teras-deluxe">Rezervasyon talebi →</a></article>
+  </section>
+  <footer class="cta"><a href="/tr/odalar/deniz-suit">Yerinizi ayırtın</a></footer>
+</body>
+</html>

@@ -1,27 +1,61 @@
 :root {
-  --color-surface: #FAF7F2;
-  --color-surface-alt: #F0EBE3;
-  --color-accent: #C4704B;
-  --color-accent-hover: #A85A38;
-  --color-sea: #1B4D5C;
-  --color-text: #2C2825;
-  --color-text-muted: #6B6560;
-  --color-border: #E5DFD6;
-  --color-success: #3D6B4F;
-  --color-error: #B54A4A;
-  --color-white: #FFFFFF;
-  --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-body: 'Source Sans 3', system-ui, sans-serif;
-  --font-admin: 'Inter', system-ui, sans-serif;
-  --space-section: 5rem;
-  --space-gutter: 1.5rem;
-  --max-width: 1200px;
-  --motion-duration: 280ms;
-  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --radius-sm: 4px;
-  --radius-md: 8px;
+  /* Rumeli Konak — Direction C (Istanbul Bosphorus) */
+  --rk-bg: oklch(1 0 0);
+  --rk-surface: oklch(0.97 0.006 250);
+  --rk-ink: oklch(0.22 0.04 250);
+  --rk-muted: oklch(0.48 0.025 250);
+  --rk-strait: oklch(0.42 0.12 250);
+  --rk-strait-light: oklch(0.88 0.015 240);
+  --rk-copper: oklch(0.52 0.14 45);
+  --rk-copper-hover: oklch(0.46 0.13 45);
+  --rk-patina: oklch(0.45 0.086 170);
+  --rk-line: oklch(0.88 0.012 250 / 0.35);
+  --rk-shadow: 0 24px 64px oklch(0.22 0.04 250 / 0.12);
+  --rk-shadow-soft: 0 8px 28px oklch(0.22 0.04 250 / 0.08);
+  --rk-on-fill: oklch(0.99 0 0);
+
+  --bg: var(--rk-bg);
+  --surface: var(--rk-surface);
+  --ink: var(--rk-ink);
+  --text: var(--rk-ink);
+  --text-muted: var(--rk-muted);
+  --muted: var(--rk-muted);
+  --primary: var(--rk-strait);
+  --accent: var(--rk-copper);
+  --border: var(--rk-strait-light);
+  --shadow: var(--rk-shadow);
+  --shadow-soft: var(--rk-shadow-soft);
+
+  --font-display: 'Source Serif 4', Georgia, serif;
+  --font-body: 'Figtree', system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --max: 1240px;
+  --header-h: 4.75rem;
+  --rk-radius: 1rem;
+  --rk-radius-pill: 999px;
+
+  --z-dropdown: 10;
+  --z-sticky: 20;
+  --z-book-island: 30;
+  --z-modal-backdrop: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+
+  /* Legacy riad tokens — inner pages until migrated */
+  --riad-taupe: oklch(0.64 0.028 68);
+  --riad-card: oklch(0.16 0.014 55);
+  --riad-card-deep: oklch(0.13 0.012 55);
+  --riad-ink: oklch(0.92 0.008 75);
+  --riad-muted: oklch(0.68 0.022 70);
+  --riad-sand: oklch(0.58 0.055 62);
+  --riad-sand-deep: oklch(0.48 0.05 58);
+  --riad-olive: oklch(0.38 0.042 145);
+  --riad-line: oklch(0.72 0.018 70 / 0.22);
+  --riad-radius: clamp(36px, 5vw, 56px);
 }
 
-@media (max-width: 768px) {
-  :root { --space-section: 3rem; }
+@media (prefers-reduced-motion: reduce) {
+  :root { --ease-out: linear; --ease-out-quart: linear; }
 }

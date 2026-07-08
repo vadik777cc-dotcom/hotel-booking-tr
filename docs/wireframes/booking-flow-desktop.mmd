@@ -1,0 +1,11 @@
+flowchart LR
+  subgraph DESKTOP["Desktop · Rumeli Konak · ≤2 nav clicks"]
+    H["Home /tr<br/>Editorial split hero<br/>Book island pill"]
+    RD["Room detail<br/>prefilled dates<br/>#booking-form"]
+    SU["Success<br/>talep alındı"]
+    AD["Admin confirm<br/>→ email"]
+  end
+  H -->|"① Müsaitlik kontrol"| RD
+  RD -->|"② Rezervasyon talebi"| SU
+  SU --> AD
+  H -.->|"alt: Odalar → card"| RD

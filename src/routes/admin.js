@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { requireAdmin, requireAdminApi, loginAdmin } from '../middleware/auth.js';
+import { rateLimit } from '../middleware/rateLimit.js';
 import {
   getAllBookings,
   getBookingDetail,
@@ -11,19 +12,44 @@ import { buildConfirmationEmail, buildRejectionEmail, sendEmail } from '../servi
 
 const router = Router();
 
-router.get('/login', (req, res) => {
-  if (req.session?.adminId) return res.redirect('/admin/bookings');
-  res.render('admin/login', { title: 'Admin Giriş', error: null });
+const loginRateLimit = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 8,
+  message: 'Too many login attempts',
 });
 
-router.post('/login', (req, res) => {
-  const user = loginAdmin(req.body.username, req.body.password);
+router.get('/login', (req, res) => {
+  if (req.session?.adminId) return res.redirect('/admin/bookings');
+  res.render('admin/login', {
+    title: 'Admin Giriş',
+    error: null,
+    hotelName: process.env.HOTEL_NAME || 'Rumeli Konak',
+  });
+});
+
+router.post('/login', loginRateLimit, (req, res) => {
+  const username = String(req.body.username || '').trim().slice(0, 64);
+  const password = String(req.body.password || '').slice(0, 128);
+  const user = loginAdmin(username, password);
   if (!user) {
-    return res.status(401).render('admin/login', { title: 'Admin Giriş', error: 'Geçersiz kullanıcı adı veya şifre' });
+    return res.status(401).render('admin/login', {
+      title: 'Admin Giriş',
+      error: 'Geçersiz kullanıcı adı veya şifre',
+      hotelName: process.env.HOTEL_NAME || 'Rumeli Konak',
+    });
   }
-  req.session.adminId = user.id;
-  req.session.adminUsername = user.username;
-  res.redirect('/admin/bookings');
+  req.session.regenerate((err) => {
+    if (err) {
+      return res.status(500).render('admin/login', {
+        title: 'Admin Giriş',
+        error: 'Oturum başlatılamadı. Tekrar deneyin.',
+        hotelName: process.env.HOTEL_NAME || 'Rumeli Konak',
+      });
+    }
+    req.session.adminId = user.id;
+    req.session.adminUsername = user.username;
+    res.redirect('/admin/bookings');
+  });
 });
 
 router.post('/logout', requireAdmin, (req, res) => {

@@ -1,23 +1,29 @@
 <!DOCTYPE html>
 <html lang="<%= locale %>" dir="<%= dir %>">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= title %></title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Source+Sans+3&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/tokens.css">
-  <link rel="stylesheet" href="/css/main.css">
+  <%- include('../partials/head-public') %>
 </head>
-<body>
+<body class="page-about page-haven">
   <%- include('../partials/header') %>
   <main>
-    <section class="section">
-      <div class="container narrow">
-        <h1><%= t('about.title') %></h1>
-        <p class="intro-text"><%= t('about.text') %></p>
+    <section class="page-hero">
+      <div class="container">
+        <h1 class="reveal"><%= t('about.title') %></h1>
+      </div>
+    </section>
+    <section class="section about-page">
+      <div class="container">
+        <p class="reveal" data-delay="1" style="max-width:44ch;font-weight:300;line-height:1.8;color:var(--muted)"><%= t('about.text') %></p>
       </div>
     </section>
   </main>
   <%- include('../partials/footer') %>
+  <%- include('../partials/book-bar') %>
+  <script>
+    window.DK_ROOMS = <%- JSON.stringify(allRooms.map(r => ({ slug: r.slug, price: r.price_per_night }))) %>;
+    window.DK_URLS = { room: (slug) => '<%= urlFor("room", { slug: "__SLUG__" }) %>'.replace('__SLUG__', slug) };
+  </script>
+  <script src="/js/main.js?v=10" defer></script>
+  <script src="/js/dk-book.js?v=10" defer></script>
 </body>
 </html>

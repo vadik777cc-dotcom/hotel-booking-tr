@@ -1,18 +1,37 @@
+import fs from 'fs';
+
 const issues = [];
 
-const secrets = ['password123', 'sk_live', 'AKIA'];
-const src = await import('fs').then(fs => fs.readFileSync('src/app.js', 'utf8'));
-if (src.includes('dev-secret') && process.env.NODE_ENV === 'production') {
+const appSrc = fs.readFileSync('src/app.js', 'utf8');
+const apiSrc = fs.readFileSync('src/routes/api.js', 'utf8');
+const adminSrc = fs.readFileSync('src/routes/admin.js', 'utf8');
+const authSrc = fs.readFileSync('src/middleware/auth.js', 'utf8');
+
+if (appSrc.includes('dev-secret') && process.env.NODE_ENV === 'production') {
   issues.push({ level: 'critical', msg: 'Default session secret in production' });
 }
 
-// Check admin uses bcrypt
-const auth = await import('fs').then(fs => fs.readFileSync('src/middleware/auth.js', 'utf8'));
-if (!auth.includes('bcrypt')) issues.push({ level: 'high', msg: 'Admin auth should use bcrypt' });
+if (!authSrc.includes('bcrypt')) {
+  issues.push({ level: 'high', msg: 'Admin auth should use bcrypt' });
+}
 
-// Check helmet
-if (!src.includes('helmet')) issues.push({ level: 'medium', msg: 'Missing helmet' });
+if (!appSrc.includes('helmet')) {
+  issues.push({ level: 'medium', msg: 'Missing helmet' });
+}
 
-const critical = issues.filter(i => i.level === 'critical');
-console.log('[qa:security:max]', critical.length ? 'FAIL' : 'PASS', issues);
-process.exit(critical.length ? 1 : 0);
+if (!apiSrc.includes('rateLimit')) {
+  issues.push({ level: 'high', msg: 'Missing rate limit on public booking API' });
+}
+
+if (!adminSrc.includes('rateLimit')) {
+  issues.push({ level: 'medium', msg: 'Missing rate limit on admin login' });
+}
+
+if (!appSrc.includes('SESSION_SECRET is required')) {
+  issues.push({ level: 'medium', msg: 'Production should require SESSION_SECRET' });
+}
+
+const critical = issues.filter((i) => i.level === 'critical');
+const high = issues.filter((i) => i.level === 'high');
+console.log('[qa:security:max]', critical.length || high.length ? 'FAIL' : 'PASS', issues);
+process.exit(critical.length || high.length ? 1 : 0);

@@ -5,15 +5,15 @@ let transporter = null;
 function getTransporter() {
   if (transporter) return transporter;
   const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS } = process.env;
-  if (!SMTP_HOST) {
-    console.warn('[email] SMTP not configured — emails will be logged only');
+  if (!SMTP_HOST || !SMTP_USER) {
+    console.warn('[email] SMTP not configured (need SMTP_HOST + SMTP_USER) — emails will be logged only');
     return null;
   }
   transporter = nodemailer.createTransport({
     host: SMTP_HOST,
     port: Number(SMTP_PORT || 587),
     secure: false,
-    auth: SMTP_USER ? { user: SMTP_USER, pass: SMTP_PASS } : undefined,
+    auth: { user: SMTP_USER, pass: SMTP_PASS },
   });
   return transporter;
 }

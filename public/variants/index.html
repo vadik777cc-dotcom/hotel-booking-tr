@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deniz Konağı — UI Varyantları</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;800&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Literata', Georgia, serif;
+      background: oklch(0.12 0.04 240);
+      color: oklch(0.95 0.01 240);
+      min-height: 100vh;
+    }
+    .hero {
+      padding: clamp(3rem, 10vh, 6rem) clamp(1.25rem, 4vw, 3rem) 3rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      text-wrap: balance;
+      max-width: 14ch;
+    }
+    .hero p {
+      margin-top: 1.25rem;
+      max-width: 52ch;
+      font-size: 1.05rem;
+      opacity: 0.82;
+      line-height: 1.7;
+    }
+    .hero-meta {
+      margin-top: 2rem;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.55;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+      gap: 1.25rem;
+      padding: 0 clamp(1.25rem, 4vw, 3rem) 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .card {
+      position: relative;
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      border-radius: 12px;
+      overflow: hidden;
+      min-height: 280px;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s;
+    }
+    .card:hover {
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: 0 24px 60px oklch(0 0 0 / 0.45);
+    }
+    .card-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card:hover .card-bg { transform: scale(1.06); }
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, oklch(0.08 0.03 240 / 0.92) 0%, oklch(0.08 0.03 240 / 0.2) 55%, transparent);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+    }
+    .card-tag {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      opacity: 0.7;
+      margin-bottom: 0.35rem;
+    }
+    .card h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+    .card p {
+      font-size: 0.85rem;
+      opacity: 0.78;
+      line-height: 1.5;
+    }
+    .back-main {
+      display: inline-block;
+      margin: 2rem clamp(1.25rem, 4vw, 3rem) 0;
+      max-width: 1200px;
+      width: 100%;
+      padding-left: clamp(1.25rem, 4vw, 3rem);
+      font-family: 'Syne', sans-serif;
+      font-size: 0.85rem;
+      color: oklch(0.75 0.08 55);
+      text-decoration: none;
+    }
+    .back-main:hover { color: oklch(0.85 0.1 55); }
+    @media (prefers-reduced-motion: reduce) {
+      .card, .card-bg { transition: none; }
+      .card:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a href="/tr" class="back-main">← Ana siteye dön</a>
+  <header class="hero">
+    <p class="hero-meta">Deniz Konağı · Tasarım seçimi</p>
+    <h1>On farklı dünya. Bir otel.</h1>
+    <p>Her varyant tamamen farklı bir estetik dil — tipografi, renk, hareket, kompozisyon. Beğendiğinizi seçin; ana siteye uygularız.</p>
+  </header>
+  <div class="grid">
+    <a class="card" href="01-midnight-aegean.html">
+      <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=80')"></div>
+      <div class="card-overlay"><span class="card-tag">Karanlık · Sinematik</span><h2>Midnight Aegean</h2><p>Gece denizi, bakır ve altın, Ken Burns hero</p></div>
+    </a>
+    <a class="card" href="02-brutalist-terracotta.html">
+      <div class="card-bg" style="background: oklch(0.52 0.14 45)"></div>
+      <div class="card-overlay"><span class="card-tag">Brutalist · Tipografi</span><h2>Brutalist Terracotta</h2><p>Doygun terracotta yüzey, devasa harfler</p></div>
+    </a>
+    <a class="card" href="03-film-editorial.html">
+      <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80')"></div>
+      <div class="card-overlay"><span class="card-tag">Editorial · Film</span><h2>Film Editorial</h2><p>Yatay kaydırma, grain, dergi altyazıları</p></div>
+    </a>
+    <a class="card" href="04-organic-float.html">
+      <div class="card-bg" style="background: linear-gradient(135deg, oklch(0.88 0.06 145), oklch(0.75 0.1 220))"></div>
+      <div class="card-overlay"><span class="card-tag">Organik · Yumuşak</span><h2>Organic Float</h2><p>Morphing bloblar, suluboya, parallax</p></div>
+    </a>
+    <a class="card" href="05-art-deco-riviera.html">
+      <div class="card-bg" style="background: oklch(0.22 0.05 280)"></div>
+      <div class="card-overlay"><span class="card-tag">Art Deco · Riviera</span><h2>Art Deco Riviera</h2><p>Geometrik güneş, simetri, 1920'ler</p></div>
+    </a>
+    <a class="card" href="06-glass-horizon.html">
+      <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1540541338287-41700207dee6?w=800&q=80')"></div>
+      <div class="card-overlay"><span class="card-tag">Cam · Derinlik</span><h2>Glass Horizon</h2><p>Katmanlı blur, yüzen paneller</p></div>
+    </a>
+    <a class="card" href="07-stone-monolith.html">
+      <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80')"></div>
+      <div class="card-overlay"><span class="card-tag">Taş · Monolit</span><h2>Stone Monolith</h2><p>Dokulu taş, kırpılmış mega görüntü</p></div>
+    </a>
+    <a class="card" href="08-kinetic-typography.html">
+      <div class="card-bg" style="background: oklch(0.97 0.002 240)"></div>
+      <div class="card-overlay" style="color: oklch(0.2 0.02 50)"><span class="card-tag">Kinetik · Tipografi</span><h2>Kinetic Typography</h2><p>Kelime kahraman, split-screen scroll</p></div>
+    </a>
+    <a class="card" href="09-immersive-snap.html">
+      <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=80')"></div>
+      <div class="card-overlay"><span class="card-tag">Immersive · Snap</span><h2>Immersive Snap</h2><p>Tam ekran bölümler, scroll-snap</p></div>
+    </a>
+    <a class="card" href="10-surreal-dream.html">
+      <div class="card-bg" style="background: linear-gradient(160deg, oklch(0.45 0.15 320), oklch(0.35 0.12 220))"></div>
+      <div class="card-overlay"><span class="card-tag">Sürreal · Mesh</span><h2>Surreal Dream</h2><p>Gradient mesh, blur reveal, asimetri</p></div>
+    </a>
+  </div>
+</body>
+</html>

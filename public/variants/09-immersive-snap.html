@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Immersive Snap — Deniz Konağı</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Mulish:wght@300;500&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0}html{scroll-snap-type:y mandatory;scroll-behavior:smooth}body{font-family:Mulish,sans-serif;color:#fff}
+    .snap{scroll-snap-align:start;min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-end;padding:3rem;position:relative;overflow:hidden}
+    .snap-bg{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0}
+    .snap-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent 55%)}
+    .snap-content{position:relative;z-index:2;max-width:560px}
+    .snap-content h1,.snap-content h2{font-family:'Tenor Sans',sans-serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:400;margin-bottom:1rem;line-height:1.15}
+    .snap-content p{opacity:.88;line-height:1.75;margin-bottom:1.5rem;font-weight:300}
+    .snap-content a{display:inline-block;padding:.8rem 2rem;border:1px solid #fff;color:#fff;text-decoration:none;font-size:.85rem;letter-spacing:.08em;transition:background .3s,color .3s}
+    .snap-content a:hover{background:#fff;color:#111}
+    .nav-fixed{position:fixed;top:1.5rem;left:1.5rem;z-index:100;font-size:.8rem}
+    .nav-fixed a{color:rgba(255,255,255,.85);text-decoration:none}
+    .s1 .snap-bg{background-image:url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1920&q=85')}
+    .s2 .snap-bg{background-image:url('https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1600&q=85')}
+    .s3 .snap-bg{background-image:url('https://images.unsplash.com/photo-1598928506311-c55ded86a962?w=1600&q=85')}
+    .s4 .snap-bg{background-image:url('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1600&q=85')}
+    .s5 .snap-bg{background:linear-gradient(135deg,#1a3a4a,#0d1f28)}
+    @media(prefers-reduced-motion:reduce){html{scroll-snap-type:none}}
+  </style>
+</head>
+<body>
+  <p class="nav-fixed"><a href="index.html">← Varyantlar</a></p>
+  <section class="snap s1"><div class="snap-bg"></div><div class="snap-content"><h1>Ege'nin sakin köşesinde</h1><p>8 özel oda · Taş duvarlar · Sonsuz mavilik</p><a href="/tr/odalar">Keşfet</a></div></section>
+  <section class="snap s2"><div class="snap-bg"></div><div class="snap-content"><h2>Deniz Süit</h2><p>Panoramik teras, el yapımı seramik. ₺4.200 gecelik.</p><a href="/tr/odalar/deniz-suit">Rezervasyon</a></div></section>
+  <section class="snap s3"><div class="snap-bg"></div><div class="snap-content"><h2>Bahçe Odası</h2><p>Zeytin ağaçları, taş duvarlar. ₺2.800 gecelik.</p><a href="/tr/odalar/bahce-oda">Detaylar</a></div></section>
+  <section class="snap s4"><div class="snap-bg"></div><div class="snap-content"><h2>Teras Deluxe</h2><p>Gün ışığı, açık hava kahvaltı. ₺3.500 gecelik.</p><a href="/tr/odalar/teras-deluxe">Talep gönder</a></div></section>
+  <section class="snap s5"><div class="snap-bg"></div><div class="snap-content"><h2>Yerinizi ayırtın</h2><p>Doğrudan bizden rezervasyon — en iyi fiyat garantisi.</p><a href="/tr/odalar/deniz-suit">Başla</a></div></section>
+</body>
+</html>

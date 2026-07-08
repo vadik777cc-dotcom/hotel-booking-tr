@@ -1,80 +1,118 @@
 <!DOCTYPE html>
 <html lang="<%= locale %>" dir="<%= dir %>">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= title %></title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Source+Sans+3:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/tokens.css">
-  <link rel="stylesheet" href="/css/main.css">
+  <%- include('../partials/head-public') %>
+  <link rel="stylesheet" href="/css/rk-home.css?v=17">
+  <link rel="stylesheet" href="/css/rk-shared.css?v=17">
 </head>
-<body>
+<body class="page-room page-rk">
   <%- include('../partials/header') %>
   <main>
-    <section class="section room-detail">
-      <div class="container room-detail-grid">
-        <div class="room-detail-gallery">
-          <div class="room-detail-image" style="background-image: url('<%= room.images[0] %>')"></div>
-        </div>
-        <div class="room-detail-info">
-          <h1><%= roomName %></h1>
-          <p class="room-detail-desc"><%= roomDesc %></p>
-          <p class="room-detail-price">₺<%= room.price_per_night.toLocaleString('tr-TR') %> <span><%= t('room.perNight') %></span></p>
-          <h2 class="amenities-title"><%= t('room.amenities') %></h2>
-          <ul class="amenity-list">
-            <% amenities.forEach(function(a) { %><li><%= a %></li><% }); %>
-          </ul>
+    <section class="rk-room-hero" id="book">
+      <div class="rk-room-hero-bg" id="room-hero-bg" style="background-image: url('<%= room.images[0] %>')"></div>
+      <div class="rk-room-hero-content">
+        <h1><%= roomName %></h1>
+        <div class="rk-room-meta">
+          <span>₺<%= room.price_per_night.toLocaleString('tr-TR') %> <%= t('room.perNight') %></span>
+          <span><%= room.max_guests %> <%= t('rooms.guests') %></span>
         </div>
       </div>
     </section>
-    <section class="section booking-section" id="book">
-      <div class="container booking-container">
+
+    <div class="rk-room-layout">
+      <div class="rk-room-main">
+        <% if (room.images.length > 1) { %>
+          <div class="rk-gallery-thumbs" role="tablist" aria-label="<%= t('room.gallery') %>">
+            <% room.images.forEach(function(img, i) { %>
+              <button type="button"
+                      class="rk-gallery-thumb<%= i === 0 ? ' is-active' : '' %>"
+                      style="background-image: url('<%= img %>')"
+                      data-image="<%= img %>"
+                      aria-label="<%= t('room.photo') %> <%= i + 1 %>"
+                      aria-selected="<%= i === 0 ? 'true' : 'false' %>"></button>
+            <% }); %>
+          </div>
+        <% } %>
+        <p class="rk-section-lede"><%= roomDesc %></p>
+        <h2 class="rk-page-hero h2-inline"><%= t('room.amenities') %></h2>
+        <ul class="rk-amenity-list">
+          <% amenities.forEach(function(a) { %><li><%= a %></li><% }); %>
+        </ul>
+      </div>
+
+      <aside class="rk-booking-panel" id="booking-panel">
         <h2><%= t('room.book') %></h2>
-        <form id="booking-form" class="booking-form" novalidate>
+        <p class="rk-panel-price">₺<%= room.price_per_night.toLocaleString('tr-TR') %> <span><%= t('room.perNight') %></span></p>
+        <form id="booking-form" class="rk-booking-form" novalidate
+              data-nights-label="<%= t('booking.nights') %>"
+              data-total-label="<%= t('booking.total') %>"
+              data-err-future="<%= t('booking.error.future') %>"
+              data-err-checkout="<%= t('booking.error.checkout') %>">
           <input type="hidden" name="room_id" value="<%= room.id %>">
           <input type="hidden" name="locale" value="<%= locale %>">
-          <div class="form-row">
-            <label class="field">
-              <span><%= t('booking.name') %></span>
-              <input type="text" name="guest_name" required autocomplete="name">
-            </label>
-            <label class="field">
-              <span><%= t('booking.phone') %></span>
-              <input type="tel" name="guest_phone" autocomplete="tel">
-            </label>
-          </div>
-          <div class="form-row">
-            <label class="field">
+          <input type="hidden" name="price_per_night" value="<%= room.price_per_night %>" id="price-per-night">
+          <div class="rk-form-row">
+            <label class="rk-field">
               <span><%= t('booking.checkIn') %></span>
-              <input type="date" name="check_in" required>
+              <input type="date" name="check_in" id="check-in" required>
             </label>
-            <label class="field">
+            <label class="rk-field">
               <span><%= t('booking.checkOut') %></span>
-              <input type="date" name="check_out" required>
-            </label>
-            <label class="field field--narrow">
-              <span><%= t('booking.guests') %></span>
-              <select name="guests" required>
-                <% for (let g = 1; g <= room.max_guests; g++) { %>
-                  <option value="<%= g %>"><%= g %></option>
-                <% } %>
-              </select>
+              <input type="date" name="check_out" id="check-out" required>
             </label>
           </div>
-          <label class="field">
-            <span><%= t('booking.email') %></span>
-            <input type="email" name="guest_email" autocomplete="email">
+          <label class="rk-field">
+            <span><%= t('booking.guests') %></span>
+            <select name="guests" required>
+              <% for (let g = 1; g <= room.max_guests; g++) { %>
+                <option value="<%= g %>"><%= g %></option>
+              <% } %>
+            </select>
           </label>
-          <p class="form-note"><%= t('booking.note') %></p>
-          <button type="submit" class="btn btn-primary"><%= t('booking.submit') %></button>
-          <p class="form-error" id="form-error" hidden></p>
+          <p class="rk-price-live" id="booking-total" hidden aria-live="polite"></p>
+          <label class="rk-field">
+            <span><%= t('booking.name') %></span>
+            <input type="text" name="guest_name" required autocomplete="name" maxlength="120">
+          </label>
+          <label class="rk-field">
+            <span><%= t('booking.phone') %></span>
+            <input type="tel" name="guest_phone" autocomplete="tel" maxlength="32" inputmode="tel">
+          </label>
+          <label class="rk-field">
+            <span><%= t('booking.email') %></span>
+            <input type="email" name="guest_email" autocomplete="email" maxlength="254" inputmode="email">
+          </label>
+          <p class="rk-form-note"><%= t('booking.note') %></p>
+          <button type="submit" class="rk-submit" data-submit-label="<%= t('booking.submit') %>"><%= t('booking.submit') %></button>
+          <p class="rk-form-error" id="form-error" hidden></p>
         </form>
-      </div>
-    </section>
+      </aside>
+    </div>
   </main>
   <%- include('../partials/footer') %>
-  <script src="/js/main.js" defer></script>
-  <script src="/js/booking-form.js" defer></script>
-  <script>window.SUCCESS_URL = '<%= urlFor("success") %>';</script>
+  <%- include('../partials/book-bar') %>
+  <%- include('../partials/book-modal') %>
+  <script>
+    window.DK_I18N = {
+      nights: '<%= t('booking.nights') %>',
+      total: '<%= t('booking.total') %>',
+      errFuture: '<%= t('booking.error.future') %>',
+      errCheckout: '<%= t('booking.error.checkout') %>',
+      errRequired: '<%= t('booking.error.required') %>',
+      errNetwork: '<%= t('booking.error.network') %>',
+      errRateLimit: '<%= t('booking.error.rateLimit') %>',
+      errServer: '<%= t('booking.error.server') %>',
+      submitting: '<%= t('booking.submitting') %>',
+    };
+    window.DK_ROOMS = <%- JSON.stringify(allRooms.map(r => ({ id: r.id, slug: r.slug, price: r.price_per_night, name: globalRoomName(r) }))) %>;
+    window.DK_URLS = {
+      room: (slug) => '<%= urlFor("room", { slug: "__SLUG__" }) %>'.replace('__SLUG__', slug),
+      success: '<%= urlFor("success") %>',
+    };
+    window.DK_LOCALE = '<%= locale %>';
+    window.DK_PREFILL_ROOM = '<%= room.slug %>';
+  </script>
+  <script src="/js/main.js?v=17" defer></script>
+  <script src="/js/dk-book.js?v=17" defer></script>
 </body>
 </html>

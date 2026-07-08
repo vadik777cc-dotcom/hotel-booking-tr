@@ -39,9 +39,9 @@
           <tr><td colspan="6" class="empty">Kayıt yok</td></tr>
         <% } %>
         <% bookings.forEach(function(b) { %>
-          <tr class="row-<%= b.status %>" onclick="location.href='/admin/bookings/<%= b.id %>'">
-            <td><%= b.id %></td>
-            <td><%= b.guest_name %><br><small><%= b.guest_email || '—' %></small></td>
+          <tr class="row-<%= b.status %>">
+            <td><a class="admin-row-link" href="/admin/bookings/<%= b.id %>"><%= b.id %></a></td>
+            <td><a class="admin-row-link" href="/admin/bookings/<%= b.id %>"><%= b.guest_name %></a><br><small><%= b.guest_email || '—' %></small></td>
             <td><%= roomNameTr(b) %></td>
             <td><%= b.check_in %> → <%= b.check_out %></td>
             <td><span class="badge badge-<%= b.status %>"><%= b.status %></span></td>
